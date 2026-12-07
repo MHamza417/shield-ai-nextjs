@@ -1,0 +1,12 @@
+From: Security Review <alerts@training.example>
+To: employee@shield.test
+Reply-To: support@different.example
+Subject: Training example: urgent account review required
+Date: Wed, 07 Oct 2026 08:00:00 +0000
+Message-ID: <shield-training-example@training.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+This is a harmless, fictional analysis fixture. The example domain below is reserved.
+Urgent: verify your account immediately at https://review.example/login
+Never enter credentials into an unexpected link. This message is for static analysis only.

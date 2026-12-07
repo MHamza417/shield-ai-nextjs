@@ -1,0 +1,18 @@
+# Use after both prepared vendor stacks exist. Compose resolves these paths from project root.
+services:
+  scan-gateway:
+    networks: [rpc, scanner_egress, scanner_control, lab_targets, wazuh_backend]
+    volumes:
+      - greenbone_socket:/run/gvmd
+      - ./.vendor/wazuh/single-node/config/wazuh_indexer_ssl_certs:/app/certs:ro
+    group_add: ["${GMP_SOCKET_GID:-1001}"]
+    environment:
+      INTEGRATION_ALLOWED_ORIGINS: http://zaproxy:8080,https://wazuh.manager:55000,https://wazuh.indexer:9200,https://greenbone:9390
+networks:
+  wazuh_backend:
+    external: true
+    name: shield-wazuh_default
+volumes:
+  greenbone_socket:
+    external: true
+    name: shield-greenbone_gvmd_socket_vol

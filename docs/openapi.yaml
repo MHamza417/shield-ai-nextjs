@@ -1,0 +1,3488 @@
+openapi: 3.0.3
+info:
+  title: DPO Shield API
+  version: 1.0.0
+  description: Tenant-scoped defensive security API
+paths:
+  /api/v1/agents/:
+    get:
+      operationId: agents_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - agents
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEndpointList'
+          description: ''
+  /api/v1/agents/{id}/:
+    get:
+      operationId: agents_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this endpoint.
+        required: true
+      tags:
+      - agents
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Endpoint'
+          description: ''
+  /api/v1/asset-verifications/:
+    get:
+      operationId: asset_verifications_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - asset-verifications
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedVerificationList'
+          description: ''
+  /api/v1/asset-verifications/{id}/:
+    get:
+      operationId: asset_verifications_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asset verification.
+        required: true
+      tags:
+      - asset-verifications
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Verification'
+          description: ''
+  /api/v1/assets/:
+    get:
+      operationId: assets_list
+      parameters:
+      - in: query
+        name: asset_type
+        schema:
+          type: string
+          enum:
+          - API
+          - CLOUD_ACCOUNT
+          - CONTAINER
+          - DOMAIN
+          - EMAIL_DOMAIN
+          - IP_ADDRESS
+          - NETWORK_RANGE
+          - OTHER
+          - REPOSITORY
+          - SERVER
+          - WEBSITE
+          - WEB_APPLICATION
+          - WORKSTATION
+        description: |-
+          * `DOMAIN` - Domain
+          * `WEBSITE` - Website
+          * `WEB_APPLICATION` - Web Application
+          * `API` - Api
+          * `IP_ADDRESS` - Ip Address
+          * `SERVER` - Server
+          * `WORKSTATION` - Workstation
+          * `CLOUD_ACCOUNT` - Cloud Account
+          * `CONTAINER` - Container
+          * `NETWORK_RANGE` - Network Range
+          * `EMAIL_DOMAIN` - Email Domain
+          * `REPOSITORY` - Repository
+          * `OTHER` - Other
+      - in: query
+        name: criticality
+        schema:
+          type: string
+          enum:
+          - HIGH
+          - LOW
+          - MEDIUM
+          - MISSION_CRITICAL
+        description: |-
+          * `LOW` - Low
+          * `MEDIUM` - Medium
+          * `HIGH` - High
+          * `MISSION_CRITICAL` - Mission Critical
+      - in: query
+        name: environment
+        schema:
+          type: string
+          enum:
+          - DEVELOPMENT
+          - LAB
+          - PRODUCTION
+          - STAGING
+        description: |-
+          * `PRODUCTION` - Production
+          * `STAGING` - Staging
+          * `DEVELOPMENT` - Development
+          * `LAB` - Lab
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: state
+        schema:
+          type: string
+          enum:
+          - REVOKED
+          - SCAN_AUTHORIZED
+          - SUSPENDED
+          - UNVERIFIED
+          - VERIFICATION_PENDING
+          - VERIFIED
+        description: |-
+          * `UNVERIFIED` - Unverified
+          * `VERIFICATION_PENDING` - Verification Pending
+          * `VERIFIED` - Verified
+          * `SCAN_AUTHORIZED` - Scan Authorized
+          * `SUSPENDED` - Suspended
+          * `REVOKED` - Revoked
+      tags:
+      - assets
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAssetList'
+          description: ''
+    post:
+      operationId: assets_create
+      tags:
+      - assets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Asset'
+        required: true
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+          description: ''
+  /api/v1/assets/{id}/:
+    get:
+      operationId: assets_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asset.
+        required: true
+      tags:
+      - assets
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+          description: ''
+  /api/v1/assets/{id}/authorize/:
+    post:
+      operationId: assets_authorize_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asset.
+        required: true
+      tags:
+      - assets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Asset'
+        required: true
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+          description: ''
+  /api/v1/assets/{id}/revoke/:
+    post:
+      operationId: assets_revoke_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asset.
+        required: true
+      tags:
+      - assets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Asset'
+        required: true
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+          description: ''
+  /api/v1/assets/{id}/verify/:
+    post:
+      operationId: assets_verify_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asset.
+        required: true
+      tags:
+      - assets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Asset'
+        required: true
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+          description: ''
+  /api/v1/audit/:
+    get:
+      operationId: audit_list
+      parameters:
+      - in: query
+        name: action
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - audit
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuditList'
+          description: ''
+  /api/v1/audit/{id}/:
+    get:
+      operationId: audit_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this audit log.
+        required: true
+      tags:
+      - audit
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Audit'
+          description: ''
+  /api/v1/auth/token/:
+    post:
+      operationId: auth_token_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/awareness-campaigns/:
+    get:
+      operationId: awareness_campaigns_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - awareness-campaigns
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCampaignList'
+          description: ''
+    post:
+      operationId: awareness_campaigns_create
+      tags:
+      - awareness-campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+  /api/v1/awareness-campaigns/{id}/:
+    get:
+      operationId: awareness_campaigns_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this phishing campaign.
+        required: true
+      tags:
+      - awareness-campaigns
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+  /api/v1/awareness-campaigns/{id}/approve/:
+    post:
+      operationId: awareness_campaigns_approve_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this phishing campaign.
+        required: true
+      tags:
+      - awareness-campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+  /api/v1/awareness-campaigns/{id}/launch/:
+    post:
+      operationId: awareness_campaigns_launch_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this phishing campaign.
+        required: true
+      tags:
+      - awareness-campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+  /api/v1/compliance/:
+    get:
+      operationId: compliance_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - compliance
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedComplianceList'
+          description: ''
+  /api/v1/compliance/{id}/:
+    get:
+      operationId: compliance_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this compliance assessment.
+        required: true
+      tags:
+      - compliance
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Compliance'
+          description: ''
+  /api/v1/email-analysis/:
+    get:
+      operationId: email_analysis_list
+      parameters:
+      - in: query
+        name: classification
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: state
+        schema:
+          type: string
+      tags:
+      - email-analysis
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEmailList'
+          description: ''
+  /api/v1/email-analysis/{id}/:
+    get:
+      operationId: email_analysis_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this email analysis.
+        required: true
+      tags:
+      - email-analysis
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Email'
+          description: ''
+  /api/v1/email-analysis/{id}/verdict/:
+    post:
+      operationId: email_analysis_verdict_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this email analysis.
+        required: true
+      tags:
+      - email-analysis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Email'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Email'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Email'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Email'
+          description: ''
+  /api/v1/email-analysis/upload/:
+    post:
+      operationId: email_analysis_upload_create
+      tags:
+      - email-analysis
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Email'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Email'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Email'
+          description: ''
+  /api/v1/events/:
+    get:
+      operationId: events_list
+      parameters:
+      - in: query
+        name: asset
+        schema:
+          type: string
+          format: uuid
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: severity
+        schema:
+          type: string
+      - in: query
+        name: source
+        schema:
+          type: string
+      tags:
+      - events
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEventList'
+          description: ''
+  /api/v1/events/{id}/:
+    get:
+      operationId: events_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this security event reference.
+        required: true
+      tags:
+      - events
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+          description: ''
+  /api/v1/findings/:
+    get:
+      operationId: findings_list
+      parameters:
+      - in: query
+        name: asset
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: kev
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: severity
+        schema:
+          type: string
+      - in: query
+        name: source
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - CONFIRMED
+          - FALSE_POSITIVE
+          - IN_PROGRESS
+          - NEW
+          - REMEDIATED
+          - REOPENED
+          - RISK_ACCEPTED
+          - TRIAGED
+          - VERIFICATION_PENDING
+          - VERIFIED_FIXED
+        description: |-
+          * `NEW` - New
+          * `TRIAGED` - Triaged
+          * `CONFIRMED` - Confirmed
+          * `IN_PROGRESS` - In Progress
+          * `RISK_ACCEPTED` - Risk Accepted
+          * `FALSE_POSITIVE` - False Positive
+          * `REMEDIATED` - Remediated
+          * `VERIFICATION_PENDING` - Verification Pending
+          * `VERIFIED_FIXED` - Verified Fixed
+          * `REOPENED` - Reopened
+      tags:
+      - findings
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFindingList'
+          description: ''
+  /api/v1/findings/{id}/:
+    get:
+      operationId: findings_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this finding.
+        required: true
+      tags:
+      - findings
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Finding'
+          description: ''
+  /api/v1/findings/{id}/accept_risk/:
+    post:
+      operationId: findings_accept_risk_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this finding.
+        required: true
+      tags:
+      - findings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Finding'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Finding'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Finding'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Finding'
+          description: ''
+  /api/v1/findings/{id}/transition/:
+    post:
+      operationId: findings_transition_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this finding.
+        required: true
+      tags:
+      - findings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StatusRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StatusRequest'
+        required: true
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Finding'
+          description: ''
+  /api/v1/incidents/:
+    get:
+      operationId: incidents_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: severity
+        schema:
+          type: string
+          enum:
+          - CRITICAL
+          - HIGH
+          - LOW
+          - MEDIUM
+        description: |-
+          * `CRITICAL` - Critical
+          * `HIGH` - High
+          * `MEDIUM` - Medium
+          * `LOW` - Low
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - CLOSED
+          - CONTAINMENT
+          - INVESTIGATING
+          - MONITORING
+          - NEW
+          - REMEDIATION
+          - RESOLVED
+        description: |-
+          * `NEW` - New
+          * `INVESTIGATING` - Investigating
+          * `CONTAINMENT` - Containment
+          * `REMEDIATION` - Remediation
+          * `MONITORING` - Monitoring
+          * `RESOLVED` - Resolved
+          * `CLOSED` - Closed
+      tags:
+      - incidents
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIncidentList'
+          description: ''
+    post:
+      operationId: incidents_create
+      tags:
+      - incidents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Incident'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Incident'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Incident'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Incident'
+          description: ''
+  /api/v1/incidents/{id}/:
+    get:
+      operationId: incidents_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this incident.
+        required: true
+      tags:
+      - incidents
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Incident'
+          description: ''
+  /api/v1/incidents/{id}/transition/:
+    post:
+      operationId: incidents_transition_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this incident.
+        required: true
+      tags:
+      - incidents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Incident'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Incident'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Incident'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Incident'
+          description: ''
+  /api/v1/integrations/:
+    get:
+      operationId: integrations_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - integrations
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIntegrationList'
+          description: ''
+    post:
+      operationId: integrations_create
+      tags:
+      - integrations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Integration'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Integration'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Integration'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Integration'
+          description: ''
+  /api/v1/integrations/{id}/:
+    get:
+      operationId: integrations_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this integration.
+        required: true
+      tags:
+      - integrations
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Integration'
+          description: ''
+  /api/v1/integrations/{id}/approve/:
+    post:
+      operationId: integrations_approve_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this integration.
+        required: true
+      tags:
+      - integrations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Integration'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Integration'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Integration'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Integration'
+          description: ''
+  /api/v1/integrations/{id}/health/:
+    post:
+      operationId: integrations_health_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this integration.
+        required: true
+      tags:
+      - integrations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Integration'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Integration'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Integration'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Integration'
+          description: ''
+  /api/v1/notifications/:
+    get:
+      operationId: notifications_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - notifications
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNotificationList'
+          description: ''
+  /api/v1/notifications/{id}/:
+    get:
+      operationId: notifications_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this notification.
+        required: true
+      tags:
+      - notifications
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/v1/notifications/{id}/read/:
+    post:
+      operationId: notifications_read_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this notification.
+        required: true
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notification'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Notification'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Notification'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/v1/organizations/:
+    get:
+      operationId: organizations_list
+      tags:
+      - organizations
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrganizationMembership'
+          description: ''
+  /api/v1/phishing/:
+    get:
+      operationId: phishing_list
+      parameters:
+      - in: query
+        name: classification
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: state
+        schema:
+          type: string
+      tags:
+      - phishing
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEmailList'
+          description: ''
+  /api/v1/phishing/{id}/:
+    get:
+      operationId: phishing_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this email analysis.
+        required: true
+      tags:
+      - phishing
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Email'
+          description: ''
+  /api/v1/phishing/{id}/verdict/:
+    post:
+      operationId: phishing_verdict_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this email analysis.
+        required: true
+      tags:
+      - phishing
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Email'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Email'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Email'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Email'
+          description: ''
+  /api/v1/phishing/upload/:
+    post:
+      operationId: phishing_upload_create
+      tags:
+      - phishing
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Email'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Email'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Email'
+          description: ''
+  /api/v1/reports/:
+    get:
+      operationId: reports_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - reports
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReportList'
+          description: ''
+    post:
+      operationId: reports_create
+      tags:
+      - reports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Report'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Report'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Report'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+          description: ''
+  /api/v1/reports/{id}/:
+    get:
+      operationId: reports_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this report.
+        required: true
+      tags:
+      - reports
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+          description: ''
+  /api/v1/reports/{id}/download/:
+    get:
+      operationId: reports_download_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this report.
+        required: true
+      tags:
+      - reports
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+          description: ''
+  /api/v1/scan-profiles/:
+    get:
+      operationId: scan_profiles_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - scan-profiles
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProfileList'
+          description: ''
+  /api/v1/scan-profiles/{id}/:
+    get:
+      operationId: scan_profiles_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this scan profile.
+        required: true
+      tags:
+      - scan-profiles
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+          description: ''
+  /api/v1/scans/:
+    get:
+      operationId: scans_list
+      parameters:
+      - in: query
+        name: asset
+        schema:
+          type: string
+          format: uuid
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - in: query
+        name: profile
+        schema:
+          type: string
+          format: uuid
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: state
+        schema:
+          type: string
+      tags:
+      - scans
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedScanList'
+          description: ''
+    post:
+      operationId: scans_create
+      tags:
+      - scans
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScanRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ScanRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ScanRequest'
+        required: true
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scan'
+          description: ''
+  /api/v1/scans/{id}/:
+    get:
+      operationId: scans_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this scan job.
+        required: true
+      tags:
+      - scans
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scan'
+          description: ''
+  /api/v1/scans/{id}/cancel/:
+    post:
+      operationId: scans_cancel_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this scan job.
+        required: true
+      tags:
+      - scans
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Scan'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Scan'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Scan'
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scan'
+          description: ''
+  /api/v1/security-score/:
+    get:
+      operationId: security_score_retrieve
+      tags:
+      - security-score
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecurityScore'
+          description: ''
+  /api/v1/users/:
+    get:
+      operationId: users_list
+      tags:
+      - users
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrganizationUser'
+          description: ''
+  /api/v1/vulnerabilities/:
+    get:
+      operationId: vulnerabilities_list
+      parameters:
+      - in: query
+        name: kev
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - vulnerabilities
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCVEList'
+          description: ''
+  /api/v1/vulnerabilities/{id}/:
+    get:
+      operationId: vulnerabilities_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this cve record.
+        required: true
+      tags:
+      - vulnerabilities
+      security:
+      - opaqueBearer: []
+      - mfaSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CVE'
+          description: ''
+components:
+  schemas:
+    Asset:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 160
+        asset_type:
+          $ref: '#/components/schemas/AssetTypeEnum'
+        hostname:
+          type: string
+          maxLength: 253
+        url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 2048
+          - type: string
+            maxLength: 0
+        ip:
+          type: string
+          nullable: true
+        network_range:
+          type: string
+          maxLength: 50
+        environment:
+          $ref: '#/components/schemas/EnvironmentEnum'
+        criticality:
+          $ref: '#/components/schemas/CriticalityEnum'
+        internet_facing:
+          type: boolean
+        state:
+          allOf:
+          - $ref: '#/components/schemas/AssetStateEnum'
+          readOnly: true
+        business_owner:
+          type: string
+          maxLength: 160
+        technical_owner:
+          type: string
+          maxLength: 160
+        tags: {}
+        notes:
+          type: string
+        last_seen:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        last_scan:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - id
+      - last_scan
+      - last_seen
+      - name
+      - state
+    AssetStateEnum:
+      enum:
+      - UNVERIFIED
+      - VERIFICATION_PENDING
+      - VERIFIED
+      - SCAN_AUTHORIZED
+      - SUSPENDED
+      - REVOKED
+      type: string
+      description: |-
+        * `UNVERIFIED` - Unverified
+        * `VERIFICATION_PENDING` - Verification Pending
+        * `VERIFIED` - Verified
+        * `SCAN_AUTHORIZED` - Scan Authorized
+        * `SUSPENDED` - Suspended
+        * `REVOKED` - Revoked
+    AssetTypeEnum:
+      enum:
+      - DOMAIN
+      - WEBSITE
+      - WEB_APPLICATION
+      - API
+      - IP_ADDRESS
+      - SERVER
+      - WORKSTATION
+      - CLOUD_ACCOUNT
+      - CONTAINER
+      - NETWORK_RANGE
+      - EMAIL_DOMAIN
+      - REPOSITORY
+      - OTHER
+      type: string
+      description: |-
+        * `DOMAIN` - Domain
+        * `WEBSITE` - Website
+        * `WEB_APPLICATION` - Web Application
+        * `API` - Api
+        * `IP_ADDRESS` - Ip Address
+        * `SERVER` - Server
+        * `WORKSTATION` - Workstation
+        * `CLOUD_ACCOUNT` - Cloud Account
+        * `CONTAINER` - Container
+        * `NETWORK_RANGE` - Network Range
+        * `EMAIL_DOMAIN` - Email Domain
+        * `REPOSITORY` - Repository
+        * `OTHER` - Other
+    Audit:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        actor:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        action:
+          type: string
+          readOnly: true
+        object_type:
+          type: string
+          readOnly: true
+        object_id:
+          type: string
+          readOnly: true
+        metadata:
+          readOnly: true
+        ip:
+          type: string
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - actor
+      - created_at
+      - id
+      - ip
+      - metadata
+      - object_id
+      - object_type
+    CVE:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        cve_id:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        cvss:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        vector:
+          type: string
+          readOnly: true
+        cwe:
+          type: string
+          readOnly: true
+        epss:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,6})?$
+          readOnly: true
+          nullable: true
+        percentile:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,6})?$
+          readOnly: true
+          nullable: true
+        kev:
+          type: boolean
+          readOnly: true
+        references:
+          readOnly: true
+        published:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        modified:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - cve_id
+      - cvss
+      - cwe
+      - description
+      - epss
+      - id
+      - kev
+      - modified
+      - percentile
+      - published
+      - references
+      - vector
+    Campaign:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        email_domain:
+          type: string
+          format: uuid
+          readOnly: true
+        state:
+          type: string
+          readOnly: true
+        template:
+          type: string
+          readOnly: true
+        launched_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - email_domain
+      - id
+      - launched_at
+      - name
+      - state
+      - template
+    Compliance:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        control:
+          type: string
+          format: uuid
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/ComplianceStateEnum'
+          readOnly: true
+        evidence:
+          type: string
+          readOnly: true
+        assessed_by:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        review_due:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - assessed_by
+      - control
+      - evidence
+      - id
+      - review_due
+      - state
+    ComplianceStateEnum:
+      enum:
+      - NOT_IMPLEMENTED
+      - PARTIALLY_IMPLEMENTED
+      - IMPLEMENTED
+      - NOT_APPLICABLE
+      type: string
+      description: |-
+        * `NOT_IMPLEMENTED` - Not Implemented
+        * `PARTIALLY_IMPLEMENTED` - Partially Implemented
+        * `IMPLEMENTED` - Implemented
+        * `NOT_APPLICABLE` - Not Applicable
+    CriticalityEnum:
+      enum:
+      - LOW
+      - MEDIUM
+      - HIGH
+      - MISSION_CRITICAL
+      type: string
+      description: |-
+        * `LOW` - Low
+        * `MEDIUM` - Medium
+        * `HIGH` - High
+        * `MISSION_CRITICAL` - Mission Critical
+    Email:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        subject:
+          type: string
+          readOnly: true
+        sender:
+          type: string
+          readOnly: true
+        sender_domain:
+          type: string
+          readOnly: true
+        state:
+          type: string
+          readOnly: true
+        classification:
+          type: string
+          readOnly: true
+        risk:
+          type: integer
+          readOnly: true
+        analysis:
+          readOnly: true
+        sha256:
+          type: string
+          readOnly: true
+        analyst_verdict:
+          type: string
+          readOnly: true
+        analyst_notes:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - analysis
+      - analyst_notes
+      - analyst_verdict
+      - classification
+      - created_at
+      - id
+      - risk
+      - sender
+      - sender_domain
+      - sha256
+      - state
+      - subject
+    Endpoint:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        asset:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        name:
+          type: string
+          readOnly: true
+        os:
+          type: string
+          readOnly: true
+        ip:
+          type: string
+          readOnly: true
+          nullable: true
+        status:
+          type: string
+          readOnly: true
+        agent_version:
+          type: string
+          readOnly: true
+        last_heartbeat:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        inventory:
+          readOnly: true
+      required:
+      - agent_version
+      - asset
+      - id
+      - inventory
+      - ip
+      - last_heartbeat
+      - name
+      - os
+      - status
+    EnvironmentEnum:
+      enum:
+      - PRODUCTION
+      - STAGING
+      - DEVELOPMENT
+      - LAB
+      type: string
+      description: |-
+        * `PRODUCTION` - Production
+        * `STAGING` - Staging
+        * `DEVELOPMENT` - Development
+        * `LAB` - Lab
+    Event:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        asset:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        timestamp:
+          type: string
+          format: date-time
+          readOnly: true
+        source:
+          type: string
+          readOnly: true
+        category:
+          type: string
+          readOnly: true
+        severity:
+          type: string
+          readOnly: true
+        rule:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        mitre:
+          readOnly: true
+        raw_reference:
+          type: string
+          readOnly: true
+      required:
+      - asset
+      - category
+      - description
+      - id
+      - mitre
+      - raw_reference
+      - rule
+      - severity
+      - source
+      - timestamp
+      - title
+    Finding:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        asset:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        source:
+          type: string
+          readOnly: true
+        source_ids:
+          readOnly: true
+        cve:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        cwe:
+          type: string
+          readOnly: true
+        component:
+          type: string
+          readOnly: true
+        location:
+          type: string
+          readOnly: true
+        cvss:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+          readOnly: true
+        epss:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,6})?$
+          readOnly: true
+        kev:
+          type: boolean
+          readOnly: true
+        risk_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+        risk_explanation:
+          readOnly: true
+        severity:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/FindingStatusEnum'
+          readOnly: true
+        evidence:
+          type: string
+          readOnly: true
+        recommendation:
+          type: string
+          readOnly: true
+        references:
+          readOnly: true
+        assigned_to:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        sla_deadline:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        first_seen:
+          type: string
+          format: date-time
+          readOnly: true
+        last_seen:
+          type: string
+          format: date-time
+          readOnly: true
+        is_demo:
+          type: boolean
+          readOnly: true
+      required:
+      - asset
+      - assigned_to
+      - component
+      - cve
+      - cvss
+      - cwe
+      - description
+      - epss
+      - evidence
+      - first_seen
+      - id
+      - is_demo
+      - kev
+      - last_seen
+      - location
+      - recommendation
+      - references
+      - risk_explanation
+      - risk_score
+      - severity
+      - sla_deadline
+      - source
+      - source_ids
+      - status
+      - title
+    FindingStatusEnum:
+      enum:
+      - NEW
+      - TRIAGED
+      - CONFIRMED
+      - IN_PROGRESS
+      - RISK_ACCEPTED
+      - FALSE_POSITIVE
+      - REMEDIATED
+      - VERIFICATION_PENDING
+      - VERIFIED_FIXED
+      - REOPENED
+      type: string
+      description: |-
+        * `NEW` - New
+        * `TRIAGED` - Triaged
+        * `CONFIRMED` - Confirmed
+        * `IN_PROGRESS` - In Progress
+        * `RISK_ACCEPTED` - Risk Accepted
+        * `FALSE_POSITIVE` - False Positive
+        * `REMEDIATED` - Remediated
+        * `VERIFICATION_PENDING` - Verification Pending
+        * `VERIFIED_FIXED` - Verified Fixed
+        * `REOPENED` - Reopened
+    Incident:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        severity:
+          allOf:
+          - $ref: '#/components/schemas/SeverityEnum'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/IncidentStatusEnum'
+          readOnly: true
+        owner:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        assets:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+        findings:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+        events:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+        detected_at:
+          type: string
+          format: date-time
+          readOnly: true
+        acknowledged_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        resolved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        containment_notes:
+          type: string
+          readOnly: true
+        root_cause:
+          type: string
+          readOnly: true
+        remediation:
+          type: string
+          readOnly: true
+        lessons_learned:
+          type: string
+          readOnly: true
+      required:
+      - acknowledged_at
+      - assets
+      - containment_notes
+      - detected_at
+      - events
+      - findings
+      - id
+      - lessons_learned
+      - owner
+      - remediation
+      - resolved_at
+      - root_cause
+      - severity
+      - status
+      - title
+    IncidentStatusEnum:
+      enum:
+      - NEW
+      - INVESTIGATING
+      - CONTAINMENT
+      - REMEDIATION
+      - MONITORING
+      - RESOLVED
+      - CLOSED
+      type: string
+      description: |-
+        * `NEW` - New
+        * `INVESTIGATING` - Investigating
+        * `CONTAINMENT` - Containment
+        * `REMEDIATION` - Remediation
+        * `MONITORING` - Monitoring
+        * `RESOLVED` - Resolved
+        * `CLOSED` - Closed
+    Integration:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/KindEnum'
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        endpoint:
+          type: string
+          format: uri
+          readOnly: true
+        enabled:
+          type: boolean
+          readOnly: true
+        approved:
+          type: boolean
+          readOnly: true
+        health:
+          type: string
+          readOnly: true
+        last_checked:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        last_error:
+          type: string
+          readOnly: true
+      required:
+      - approved
+      - enabled
+      - endpoint
+      - health
+      - id
+      - kind
+      - last_checked
+      - last_error
+      - name
+    KindEnum:
+      enum:
+      - WAZUH
+      - GREENBONE
+      - ZAP
+      - TENABLE
+      - BURP
+      - CLAMAV
+      - HIBP
+      - VIRUSTOTAL
+      - SHODAN
+      - CENSYS
+      - JIRA
+      - GITHUB
+      - SERVICENOW
+      - WEBHOOK
+      type: string
+      description: |-
+        * `WAZUH` - WAZUH
+        * `GREENBONE` - GREENBONE
+        * `ZAP` - ZAP
+        * `TENABLE` - TENABLE
+        * `BURP` - BURP
+        * `CLAMAV` - CLAMAV
+        * `HIBP` - HIBP
+        * `VIRUSTOTAL` - VIRUSTOTAL
+        * `SHODAN` - SHODAN
+        * `CENSYS` - CENSYS
+        * `JIRA` - JIRA
+        * `GITHUB` - GITHUB
+        * `SERVICENOW` - SERVICENOW
+        * `WEBHOOK` - WEBHOOK
+    MethodEnum:
+      enum:
+      - DNS
+      - HTTP
+      - AGENT
+      - CLOUD
+      - MANUAL
+      type: string
+      description: |-
+        * `DNS` - DNS
+        * `HTTP` - HTTP
+        * `AGENT` - AGENT
+        * `CLOUD` - CLOUD
+        * `MANUAL` - MANUAL
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        body:
+          type: string
+          readOnly: true
+        severity:
+          type: string
+          readOnly: true
+        read_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - body
+      - created_at
+      - id
+      - read_at
+      - severity
+      - title
+    OrganizationMembership:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        role:
+          type: string
+      required:
+      - id
+      - name
+      - role
+    OrganizationUser:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+        mfa_enabled:
+          type: boolean
+      required:
+      - email
+      - id
+      - mfa_enabled
+      - role
+    PaginatedAssetList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Asset'
+    PaginatedAuditList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Audit'
+    PaginatedCVEList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CVE'
+    PaginatedCampaignList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Campaign'
+    PaginatedComplianceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Compliance'
+    PaginatedEmailList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Email'
+    PaginatedEndpointList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Endpoint'
+    PaginatedEventList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Event'
+    PaginatedFindingList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+    PaginatedIncidentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Incident'
+    PaginatedIntegrationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Integration'
+    PaginatedNotificationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+    PaginatedProfileList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Profile'
+    PaginatedReportList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Report'
+    PaginatedScanList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Scan'
+    PaginatedVerificationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Verification'
+    Profile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          readOnly: true
+        engine:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        max_rps:
+          type: integer
+          readOnly: true
+        max_concurrency:
+          type: integer
+          readOnly: true
+        timeout_seconds:
+          type: integer
+          readOnly: true
+        max_requests:
+          type: integer
+          readOnly: true
+        production_allowed:
+          type: boolean
+          readOnly: true
+        authentication_allowed:
+          type: boolean
+          readOnly: true
+        intrusiveness:
+          type: string
+          readOnly: true
+        allowed_plugins:
+          readOnly: true
+        enabled:
+          type: boolean
+          readOnly: true
+      required:
+      - allowed_plugins
+      - authentication_allowed
+      - description
+      - enabled
+      - engine
+      - id
+      - intrusiveness
+      - max_concurrency
+      - max_requests
+      - max_rps
+      - name
+      - production_allowed
+      - slug
+      - timeout_seconds
+    Report:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        kind:
+          type: string
+          readOnly: true
+        sha256:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - kind
+      - sha256
+      - title
+    Scan:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        asset:
+          type: string
+          format: uuid
+          readOnly: true
+        profile:
+          type: string
+          format: uuid
+          readOnly: true
+        state:
+          type: string
+          readOnly: true
+        progress:
+          type: integer
+          readOnly: true
+        confirmed:
+          type: boolean
+          readOnly: true
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        finished_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        error:
+          type: string
+          readOnly: true
+        cancel_requested:
+          type: boolean
+          readOnly: true
+        summary:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - asset
+      - cancel_requested
+      - confirmed
+      - created_at
+      - error
+      - finished_at
+      - id
+      - profile
+      - progress
+      - started_at
+      - state
+      - summary
+    ScanRequest:
+      type: object
+      properties:
+        asset:
+          type: string
+          format: uuid
+        profile:
+          type: string
+          format: uuid
+        confirmed:
+          type: boolean
+          default: false
+      required:
+      - asset
+      - profile
+    SecurityScore:
+      type: object
+      properties:
+        score:
+          type: string
+          nullable: true
+        coverage:
+          type: string
+        explanation: {}
+      required:
+      - coverage
+      - explanation
+      - score
+    SeverityEnum:
+      enum:
+      - CRITICAL
+      - HIGH
+      - MEDIUM
+      - LOW
+      type: string
+      description: |-
+        * `CRITICAL` - Critical
+        * `HIGH` - High
+        * `MEDIUM` - Medium
+        * `LOW` - Low
+    StatusRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/StatusRequestStatusEnum'
+        note:
+          type: string
+          maxLength: 10000
+        verification_scan:
+          type: string
+          format: uuid
+      required:
+      - note
+      - status
+    StatusRequestStatusEnum:
+      enum:
+      - NEW
+      - TRIAGED
+      - CONFIRMED
+      - IN_PROGRESS
+      - RISK_ACCEPTED
+      - FALSE_POSITIVE
+      - REMEDIATED
+      - VERIFICATION_PENDING
+      - VERIFIED_FIXED
+      - REOPENED
+      type: string
+      description: |-
+        * `NEW` - NEW
+        * `TRIAGED` - TRIAGED
+        * `CONFIRMED` - CONFIRMED
+        * `IN_PROGRESS` - IN_PROGRESS
+        * `RISK_ACCEPTED` - RISK_ACCEPTED
+        * `FALSE_POSITIVE` - FALSE_POSITIVE
+        * `REMEDIATED` - REMEDIATED
+        * `VERIFICATION_PENDING` - VERIFICATION_PENDING
+        * `VERIFIED_FIXED` - VERIFIED_FIXED
+        * `REOPENED` - REOPENED
+    TokenRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+        code:
+          type: string
+          writeOnly: true
+        organization:
+          type: string
+          format: uuid
+      required:
+      - code
+      - email
+      - organization
+      - password
+    Verification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        asset:
+          type: string
+          format: uuid
+          readOnly: true
+        method:
+          allOf:
+          - $ref: '#/components/schemas/MethodEnum'
+          readOnly: true
+        successful:
+          type: boolean
+          readOnly: true
+        evidence:
+          type: string
+          readOnly: true
+        verified_by:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - asset
+      - created_at
+      - evidence
+      - id
+      - method
+      - successful
+      - verified_by
+  securitySchemes:
+    mfaSession:
+      type: apiKey
+      in: cookie
+      name: sessionid
+      description: Authenticated MFA session. Unsafe methods also require CSRF.
+    opaqueBearer:
+      type: http
+      scheme: bearer
+      description: MFA-issued organization token; expires in one hour.

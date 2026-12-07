@@ -1,0 +1,70 @@
+services:
+  scan-gateway:
+    networks:
+    - rpc
+    - scanner_egress
+    - lab_targets
+    - scanner_control
+  zaproxy:
+    image: zaproxy/zap-stable:2.17.0
+    profiles:
+    - security
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - exec zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.key="$$ZAP_API_KEY"
+      -config api.addrs.addr.name=.* -config api.addrs.addr.regex=true -config connection.timeoutInSecs=10
+    environment:
+      ZAP_API_KEY: ${ZAP_API_KEY:?Generate a ZAP API key}
+    networks:
+    - scanner_control
+    volumes:
+    - zap_data:/zap/wrk
+    restart: unless-stopped
+    mem_limit: 2g
+    cpus: 1.5
+    security_opt:
+    - no-new-privileges:true
+  lab-proxy:
+    build: ./backend
+    image: dpo-shield-backend:2.0.0
+    profiles:
+    - lab
+    command:
+    - python
+    - -m
+    - integrations.lab_proxy
+    environment:
+      LAB_PROXY_KEY: ${LAB_PROXY_KEY:?Generate a unique lab proxy key}
+    networks:
+    - scanner_control
+    - lab_targets
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    restart: unless-stopped
+  clamav:
+    image: clamav/clamav:1.4.3
+    profiles:
+    - antivirus
+    volumes:
+    - clamav_data:/var/lib/clamav
+    networks:
+    - antivirus
+    - scanner_egress
+    restart: unless-stopped
+    mem_limit: 2g
+    healthcheck:
+      test:
+      - CMD
+      - clamdscan
+      - --ping=1
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 180s
+volumes:
+  zap_data: {}
+  clamav_data: {}

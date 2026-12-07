@@ -1,0 +1,8 @@
+__pycache__
+.pytest_cache
+.ruff_cache
+*.pyc
+.env*
+*.sqlite3
+private_media
+tests

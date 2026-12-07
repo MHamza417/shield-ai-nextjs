@@ -1,0 +1,32 @@
+x-production-env: &production-env
+  DJANGO_SETTINGS_MODULE: config.settings.production
+  DEBUG: "False"
+  ALLOW_DEMO_SEED: "False"
+  LOCAL_EAGER: "0"
+  DB_ENGINE: mysql
+  GATEWAY_URL: ${PRODUCTION_GATEWAY_URL:?Set an HTTPS gateway URL}
+  APP_BASE_URL: https://${PUBLIC_HOST:?Set your public hostname}
+  ALLOWED_HOSTS: ${PUBLIC_HOST},shield-web
+  CSRF_TRUSTED_ORIGINS: https://${PUBLIC_HOST}
+  TRUSTED_PROXY_CIDRS: 172.29.81.10/32
+services:
+  bootstrap:
+    environment: *production-env
+  shield-web:
+    environment: *production-env
+    healthcheck:
+      test: [CMD, python, -c, "import os,urllib.request; r=urllib.request.Request('http://127.0.0.1:8000/readyz',headers={'Host':os.environ['ALLOWED_HOSTS'].split(',')[0],'X-Forwarded-Proto':'https'}); urllib.request.urlopen(r,timeout=3)"]
+  worker:
+    environment: *production-env
+  analysis-worker:
+    environment: *production-env
+  scheduler:
+    environment: *production-env
+  nginx:
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set your public hostname}
+      NGINX_ENVSUBST_FILTER: PUBLIC_HOST
+    ports: !override ["80:80", "443:443"]
+    volumes: !override
+      - ./infrastructure/nginx/production.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${TLS_CERTIFICATE_DIRECTORY:?Set your certificate directory}:/etc/nginx/tls:ro

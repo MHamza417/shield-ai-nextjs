@@ -1,0 +1,23 @@
+[project]
+name = "dpo-shield-ai-security-center"
+version = "1.0.0"
+description = "Authorization-first, multi-tenant defensive security center"
+requires-python = ">=3.12,<3.15"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.testing"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["integration: real loopback gateway or service integration", "browser: browser end-to-end checks"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+exclude = ["static", "staticfiles", "docs", "private_media"]
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B"]
+ignore = ["B008"]
+[tool.ruff.lint.per-file-ignores]
+"config/settings/*.py" = ["F403", "F405", "E402", "F401"]
+"apps/core/models/__init__.py" = ["F403", "F401"]
+"apps/core/migrations/*.py" = ["E501"]

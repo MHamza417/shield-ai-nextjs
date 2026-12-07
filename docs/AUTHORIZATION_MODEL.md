@@ -1,0 +1,11 @@
+# Authorization and roles
+
+Authorization requires an active membership in the selected organization. Roles are OWNER, SECURITY_ADMIN, SOC_ANALYST, VULNERABILITY_MANAGER, IT_ADMIN, COMPLIANCE_MANAGER, AWARENESS_MANAGER, AUDITOR, STANDARD_USER and PLATFORM_OPERATIONS. The exact action map is maintained in `backend/apps/accounts/permissions.py`; membership permission overrides use Django `core` permissions with underscore codenames such as `asset_authorize`.
+
+Owners/security admins manage assets, grants, configuration, team and security workflows. SOC analysts triage findings/incidents/phishing; vulnerability managers run approved scans and manage findings/schedules; IT admins manage assets and operational remediation. Auditors have broad read-only evidence access. Compliance and awareness roles get only relevant reports and routes. Standard users may report phishing and read their own notifications. Report access checks the data sources in each report kind, not just a generic reports flag.
+
+Team management changes existing memberships and guards the last owner. Only an owner or scoped platform superuser can promote an owner. Role removal revokes tokens/sessions and cancels affected work. User invitation email/SSO are not implemented. Create accounts with Django's management facilities and attach them explicitly; never share demo accounts in production.
+
+A platform superuser is separate from the demo owner. Create one with `python backend/manage.py createsuperuser`, then `python backend/manage.py platform_operator --email operator@example.test --organization dpo-shield-security-lab` for an existing authorized tenant. Confirm the actual tenant slug before running. MFA is still mandatory. Platform-only actions include approving scanner origins, manual enterprise ownership evidence and central profiles. There is no public Django admin route exposing unrestricted tenant records.
+
+An asset verification proves a supported ownership signal; a scan authorization records purpose, evidence, exact target and permitted profiles for 1–90 days. Production, active confirmation, maintenance hours, quotas and enhanced network permissions remain independent checks. Revocation invalidates queued work and requests engine cancellation. Organization and global kill switches are checked at queue, execution and polling time.

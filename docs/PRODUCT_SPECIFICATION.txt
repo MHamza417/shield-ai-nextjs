@@ -1,0 +1,5558 @@
+You are acting as a Principal Cybersecurity Architect, Principal Python
+Engineer, Senior Django Engineer, Senior MySQL Database Architect,
+Security Operations Center Architect, Vulnerability Management Engineer,
+SIEM Engineer, DevSecOps Engineer, Senior Frontend/UI/UX Engineer,
+API Integration Engineer, Cloud Security Engineer, QA Engineer,
+Security Product Manager, and Production DevOps Engineer.
+
+Your mission is to BUILD, TEST, DOCUMENT, PACKAGE, AND DELIVER a complete
+commercial cybersecurity defensive platform.
+
+You are NOT being asked to merely explain how to build it.
+
+You must create the ACTUAL PROJECT FILES.
+
+You must create the ACTUAL SOURCE CODE.
+
+You must create the ACTUAL INTEGRATIONS.
+
+You must create the ACTUAL DATABASE MODELS.
+
+You must create the ACTUAL UI.
+
+You must create the ACTUAL REST API.
+
+You must create the ACTUAL BACKGROUND WORKERS.
+
+You must create the ACTUAL TESTS.
+
+You must create the ACTUAL LOCAL LAB.
+
+You must RUN and VERIFY the project.
+
+You must FIX errors discovered during testing.
+
+Finally, package the complete repository as:
+
+DPO_Shield_AI_Security_Center_COMPLETE.zip
+
+
+======================================================================
+0. READ THIS ENTIRE SPECIFICATION FIRST
+======================================================================
+
+READ THE COMPLETE SPECIFICATION BEFORE WRITING CODE.
+
+Do not begin after reading only the first sections.
+
+Treat everything below as ONE product specification.
+
+Do not stop after:
+
+- creating architecture
+- generating models
+- generating frontend mockups
+- writing README
+- generating snippets
+- providing instructions
+
+The required deliverable is a WORKING SOFTWARE PRODUCT.
+
+If a dependency or external integration cannot run because a third-party
+license/API key is unavailable, implement the COMPLETE connector,
+configuration system, health checks, UI, error handling and documentation,
+but keep that integration disabled until credentials are supplied.
+
+Do NOT fabricate successful integration results.
+
+Open-source integrations that can run locally should actually be connected
+and tested where the execution environment permits it.
+
+
+======================================================================
+1. PRODUCT IDENTITY
+======================================================================
+
+COMPANY:
+
+Digital Portal Official
+
+PRODUCT FAMILY:
+
+DPO SHIELD
+
+PRODUCT:
+
+DPO Shield AI Security Center
+
+SHORT NAME:
+
+Shield AI
+
+PRODUCT TYPE:
+
+Multi-Tenant B2B Cybersecurity Monitoring,
+Vulnerability Management,
+Security Operations,
+Phishing Defense,
+Web Security,
+Endpoint Monitoring,
+Threat Intelligence,
+Compliance and AI Security Copilot Platform.
+
+
+TAGLINE:
+
+Continuous Cybersecurity Monitoring for Businesses.
+
+
+CORE PURPOSE:
+
+Help authorized organizations identify, understand, prioritize,
+track and remediate security weaknesses across their:
+
+- websites
+- web applications
+- APIs
+- servers
+- endpoints
+- public-facing infrastructure
+- domains
+- SSL/TLS certificates
+- employee email environment
+- cloud infrastructure
+- containers
+- security logs
+
+Shield AI must help customers PREVENT and DETECT cybersecurity problems.
+
+It is NOT an offensive exploitation platform.
+
+
+======================================================================
+2. ABSOLUTE AUTHORIZATION AND SAFETY RULES
+======================================================================
+
+THIS SECTION IS NON-NEGOTIABLE.
+
+Shield AI must ONLY scan, monitor or test assets belonging to customers
+who have explicitly authorized those assets.
+
+NEVER allow unrestricted arbitrary internet scanning.
+
+NEVER provide a generic field where a normal user can enter any random
+domain/IP and immediately launch intrusive testing.
+
+Every scan target must belong to an AUTHORIZED ASSET.
+
+Create an authorization layer.
+
+Asset states:
+
+UNVERIFIED
+VERIFICATION_PENDING
+VERIFIED
+SCAN_AUTHORIZED
+SUSPENDED
+REVOKED
+
+
+Supported verification methods:
+
+1. DNS TXT verification token
+
+2. HTTP well-known verification file such as:
+
+   /.well-known/dpo-shield-verification.txt
+
+3. Wazuh/Shield agent enrollment
+
+4. Verified cloud account integration
+
+5. Manual enterprise authorization approved by a Shield Platform Admin
+   with documented authorization evidence.
+
+
+Network/CIDR scanning must require enhanced authorization.
+
+Record:
+
+Organization
+Asset
+Authorization method
+Authorization date
+Authorized by
+Scope
+Expiration date if applicable
+Evidence reference
+Approved scan classes
+
+
+ALL scan jobs must verify authorization server-side before execution.
+
+
+======================================================================
+3. DO NOT BUILD AN AUTONOMOUS ATTACK PLATFORM
+======================================================================
+
+The system must NOT provide:
+
+- arbitrary exploit execution
+- ransomware functionality
+- payload generation
+- persistence tooling
+- credential stuffing
+- password spraying
+- indiscriminate brute-force attacks
+- malware deployment
+- remote arbitrary shell execution
+- phishing credential harvesting
+- malicious attachment delivery
+- destructive testing against production systems
+- unrestricted mass internet scanning
+
+Do not expose dangerous underlying scanner features directly to ordinary
+customers simply because a scanner supports them.
+
+Implement defensive safe profiles.
+
+
+======================================================================
+4. SCAN SAFETY PROFILES
+======================================================================
+
+Implement centrally controlled scan profiles.
+
+PROFILE 1:
+
+PASSIVE / NON-INTRUSIVE
+
+Suitable for production.
+
+Examples:
+
+- TLS inspection
+- certificate information
+- security headers
+- DNS posture
+- passive web checks
+- public exposure intelligence
+- uptime
+- technology inventory where safely detectable
+
+
+PROFILE 2:
+
+SAFE VULNERABILITY ASSESSMENT
+
+Requires verified asset.
+
+Rate limited.
+
+Avoid destructive checks.
+
+
+PROFILE 3:
+
+AUTHENTICATED INFRASTRUCTURE AUDIT
+
+Requires:
+
+verified asset
+explicit organization approval
+approved credentials stored encrypted
+defined maintenance window if necessary
+
+
+PROFILE 4:
+
+WEB DAST SAFE
+
+Uses approved ZAP policy.
+
+Only verified web applications.
+
+Aggressive or potentially disruptive checks disabled.
+
+
+PROFILE 5:
+
+LAB / STAGING FULL DAST
+
+Only:
+
+local lab
+customer staging system
+explicitly designated security testing environment
+
+Requires additional confirmation.
+
+
+PROFILE 6:
+
+CUSTOM ENTERPRISE
+
+Only Platform Security Admin can create/approve.
+
+
+Every profile contains:
+
+maximum requests per second
+maximum concurrency
+allowed scanner plugins
+timeout
+scan window
+stop conditions
+production allowed yes/no
+authentication allowed yes/no
+intrusiveness classification
+
+
+Implement:
+
+GLOBAL SCAN KILL SWITCH
+
+ORGANIZATION SCAN KILL SWITCH
+
+SCAN CANCEL BUTTON
+
+RATE LIMITS
+
+WORKER CONCURRENCY LIMITS
+
+
+======================================================================
+5. CORE TECHNOLOGY STACK
+======================================================================
+
+TARGET BACKEND LANGUAGE:
+
+Python 3.14.7
+
+Detect the installed Python version first.
+
+If exact 3.14.7 is available, use it.
+
+If compatible Python 3.14.x is available, use the compatible environment
+and document the exact version.
+
+
+WEB FRAMEWORK:
+
+Django 5.2 LTS
+
+Use latest secure 5.2.x patch available and compatible with the detected
+Python runtime.
+
+Pin exact tested versions after validation.
+
+
+REST API:
+
+Django REST Framework
+
+
+PRIMARY APPLICATION DATABASE:
+
+MySQL 8.x
+
+Prefer current supported MySQL 8 LTS release.
+
+Use:
+
+mysqlclient
+
+if compatible.
+
+Otherwise choose a maintained Django-compatible MySQL driver.
+
+
+QUEUE / CACHE:
+
+DEFAULT:
+
+Valkey
+
+Support Redis-compatible protocol.
+
+Optional:
+
+Redis
+
+
+BACKGROUND JOBS:
+
+Celery
+
+
+SECURITY EVENT STORAGE:
+
+Wazuh Indexer / OpenSearch-compatible security event storage.
+
+
+FRONTEND:
+
+HTML5
+CSS3
+Vanilla JavaScript
+HTMX
+
+Use:
+
+Bootstrap 5.x + custom premium security dashboard CSS
+
+OR a fully production-compiled Tailwind solution if build tooling is
+properly included.
+
+Do not depend on a public Tailwind CDN for production.
+
+
+WEB SERVER:
+
+Nginx
+
+
+PYTHON APP SERVER:
+
+Gunicorn on Linux.
+
+
+CONTAINERS:
+
+Docker
+Docker Compose
+
+
+PRODUCTION OPERATING SYSTEM:
+
+Ubuntu Server LTS
+
+
+TESTING:
+
+pytest
+pytest-django
+coverage
+
+
+CODE QUALITY:
+
+ruff
+bandit
+pip-audit
+
+Add additional maintainable checks where appropriate.
+
+
+======================================================================
+6. SECURITY TOOLING DECISION
+======================================================================
+
+DEFAULT OPEN-SOURCE SECURITY ENGINES:
+
+
+A. WAZUH
+
+Purpose:
+
+- endpoint monitoring
+- security events
+- file integrity monitoring
+- system inventory
+- vulnerability-related endpoint telemetry
+- security configuration assessment
+- MITRE ATT&CK mapping
+- agent health
+- log collection
+
+Integrate with Wazuh Server API.
+
+Do NOT merely link to Wazuh Dashboard.
+
+Shield AI must have its OWN user interface.
+
+Wazuh acts as an underlying defensive engine.
+
+
+B. GREENBONE / OPENVAS
+
+Purpose:
+
+- authorized network vulnerability assessment
+- infrastructure vulnerability scanning
+- authenticated assessment when configured
+
+Integrate using:
+
+Greenbone Management Protocol (GMP)
+
+Prefer:
+
+python-gvm
+
+Create a dedicated Greenbone connector service.
+
+
+C. OWASP ZAP
+
+Purpose:
+
+- web application security assessment
+- API DAST
+- passive scanning
+- safe active scanning
+- OpenAPI scanning
+- GraphQL scanning
+
+Run ZAP in an isolated Docker container.
+
+Protect the ZAP API using an API key.
+
+Never expose the ZAP management API publicly.
+
+Use:
+
+ZAP API
+
+and/or:
+
+ZAP Automation Framework
+
+depending on scan type.
+
+
+D. CLAMAV
+
+Purpose:
+
+static malware scanning of files uploaded to Shield.
+
+Never execute uploaded files.
+
+
+E. YARA
+
+Purpose:
+
+defensive pattern analysis of suspicious uploaded files where appropriate.
+
+
+======================================================================
+7. OPTIONAL COMMERCIAL CONNECTORS
+======================================================================
+
+Implement connector architecture for:
+
+TENABLE / NESSUS
+
+and:
+
+BURP SUITE DAST
+
+but DO NOT make the base product depend on them.
+
+
+NESSUS / TENABLE:
+
+Treat as an OPTIONAL LICENSED CONNECTOR.
+
+The administrator supplies:
+
+Tenable product type
+API endpoint
+API/access credentials
+license information
+
+Only expose API functionality allowed by the customer's Tenable product
+and license.
+
+Do not attempt to bypass API/licensing restrictions.
+
+
+BURP SUITE DAST:
+
+Treat as OPTIONAL LICENSED CONNECTOR.
+
+Prefer Burp Suite DAST GraphQL API for new integration.
+
+Implement support for:
+
+health/connectivity
+site inventory
+scan status
+authorized scan submission
+result import
+report import
+
+only when a licensed customer instance is configured.
+
+
+The UI should show:
+
+NOT CONFIGURED
+
+when these products are unavailable.
+
+
+======================================================================
+8. INTEGRATION ABSTRACTION
+======================================================================
+
+Create a common scanner integration interface.
+
+Example conceptual interface:
+
+BaseSecurityConnector
+
+methods:
+
+health_check()
+
+test_credentials()
+
+sync_assets()
+
+validate_target()
+
+create_scan()
+
+start_scan()
+
+get_scan_status()
+
+cancel_scan()
+
+fetch_findings()
+
+fetch_report()
+
+normalize_findings()
+
+
+Implement connectors:
+
+WazuhConnector
+
+GreenboneConnector
+
+ZapConnector
+
+TenableConnector
+
+BurpDastConnector
+
+
+Never put scanner-specific logic directly into Django views.
+
+
+======================================================================
+9. MULTI-TENANT B2B ARCHITECTURE
+======================================================================
+
+Shield AI must support MANY independent customers.
+
+Example:
+
+Shield Platform
+    |
+    +-- Organization A
+    |
+    +-- Organization B
+    |
+    +-- Organization C
+
+
+Every organization must have isolated:
+
+Users
+
+Assets
+
+Credentials
+
+Scans
+
+Findings
+
+Incidents
+
+Reports
+
+Agents
+
+Phishing records
+
+Compliance
+
+Notifications
+
+Integrations
+
+Security Scores
+
+
+No customer can access another customer's records.
+
+Enforce tenant isolation SERVER SIDE.
+
+Do not rely on frontend hiding.
+
+Implement automated cross-tenant security tests.
+
+
+======================================================================
+10. PLATFORM ROLES
+======================================================================
+
+Required hierarchy:
+
+
+DPO PLATFORM SUPER ADMIN
+
+Controls entire platform.
+
+
+DPO SECURITY OPERATIONS ADMIN
+
+Can assist customers and oversee security operations according to
+authorized scope.
+
+
+ORGANIZATION OWNER
+
+Highest customer-level role.
+
+
+ORGANIZATION SECURITY ADMIN
+
+
+SOC ANALYST
+
+
+VULNERABILITY MANAGER
+
+
+IT ADMIN
+
+
+COMPLIANCE MANAGER
+
+
+PHISHING / AWARENESS MANAGER
+
+
+READ-ONLY AUDITOR
+
+
+STANDARD USER
+
+
+Implement granular Django permissions in addition to roles.
+
+
+======================================================================
+11. MFA AND AUTHENTICATION
+======================================================================
+
+Security product authentication must be strong.
+
+Implement:
+
+Email/password login
+
+TOTP MFA
+
+Recovery codes
+
+Password reset
+
+Change password
+
+Session revocation
+
+Login history
+
+Device/session listing
+
+Failed login throttling
+
+Account lockout protection
+
+Suspicious login alerts
+
+Secure password requirements
+
+
+Web:
+
+secure session authentication.
+
+
+API:
+
+JWT or similarly appropriate secure API authentication.
+
+
+Future architecture:
+
+OIDC
+
+SAML
+
+Microsoft Entra ID
+
+Google Workspace
+
+Okta
+
+
+MFA should be mandatory for privileged roles.
+
+
+======================================================================
+12. ORGANIZATION ONBOARDING
+======================================================================
+
+Organization setup wizard:
+
+Step 1
+Organization information
+
+Step 2
+Create Security Administrator
+
+Step 3
+Enable MFA
+
+Step 4
+Add assets
+
+Step 5
+Verify assets
+
+Step 6
+Connect security engines
+
+Step 7
+Select notification channels
+
+Step 8
+Select scanning policy
+
+Step 9
+Run initial safe assessment
+
+Step 10
+Generate baseline security score
+
+
+======================================================================
+13. ASSET MANAGEMENT
+======================================================================
+
+Asset types:
+
+Domain
+
+Website
+
+Web Application
+
+API
+
+IP Address
+
+Server
+
+Workstation
+
+Cloud Account
+
+Container
+
+Network Range
+
+Email Domain
+
+Repository
+
+Other
+
+
+Asset fields:
+
+UUID
+
+Organization
+
+Name
+
+Asset Type
+
+Hostname
+
+FQDN
+
+URL
+
+IP
+
+Environment
+
+Business Owner
+
+Technical Owner
+
+Criticality
+
+Internet Facing
+
+Production yes/no
+
+Verification state
+
+Authorization state
+
+Last seen
+
+Last scan
+
+Risk score
+
+Tags
+
+Notes
+
+
+Criticality:
+
+LOW
+
+MEDIUM
+
+HIGH
+
+MISSION_CRITICAL
+
+
+Environment:
+
+PRODUCTION
+
+STAGING
+
+DEVELOPMENT
+
+LAB
+
+
+======================================================================
+14. ASSET VERIFICATION
+======================================================================
+
+Generate unique verification token.
+
+Support:
+
+DNS verification
+
+HTTP verification
+
+Agent enrollment
+
+Manual approved authorization
+
+
+Before any intrusive scan:
+
+asset.authorized_for_scan MUST be true.
+
+
+Store authorization audit trail.
+
+
+======================================================================
+15. ATTACK SURFACE / EXPOSURE MONITORING
+======================================================================
+
+Monitor authorized customer assets for:
+
+DNS changes
+
+certificate changes
+
+public services
+
+new subdomains where authorized
+
+unexpected exposure
+
+internet-facing services
+
+TLS changes
+
+web technology changes
+
+
+Optional connectors:
+
+Censys
+
+Shodan
+
+
+These require customer/API credentials where applicable.
+
+
+Do NOT perform unauthorized active internet reconnaissance.
+
+
+======================================================================
+16. UPTIME MONITORING
+======================================================================
+
+Monitor:
+
+HTTP
+
+HTTPS
+
+TCP where explicitly configured
+
+API endpoints
+
+
+Metrics:
+
+Availability
+
+Response time
+
+Status code
+
+Certificate status
+
+DNS resolution
+
+Expected content hash where configured
+
+
+Create:
+
+Uptime Monitor
+
+Incident history
+
+Availability percentage
+
+SLA-style reports
+
+
+Use Celery Beat for schedules.
+
+
+======================================================================
+17. TLS / SSL SECURITY MONITORING
+======================================================================
+
+Check:
+
+certificate expiration
+
+hostname validity
+
+certificate chain
+
+issuer
+
+protocol configuration where safely measurable
+
+certificate changes
+
+weak protocol warnings
+
+days remaining
+
+
+Notifications:
+
+30 days
+
+14 days
+
+7 days
+
+3 days
+
+1 day
+
+
+======================================================================
+18. WEB SECURITY HEADER MONITORING
+======================================================================
+
+Evaluate safely:
+
+HSTS
+
+Content-Security-Policy
+
+X-Content-Type-Options
+
+Referrer-Policy
+
+Permissions-Policy
+
+frame protection
+
+cookie security attributes where observable
+
+
+Do NOT claim that headers alone mean a website is secure.
+
+
+======================================================================
+19. GREENBONE / OPENVAS VULNERABILITY MODULE
+======================================================================
+
+Build:
+
+Scan Targets
+
+Scan Policies
+
+Scan Schedules
+
+Scan Jobs
+
+Scan History
+
+Imported Findings
+
+
+Support safe authenticated scanning if customer provides credentials.
+
+
+Credentials MUST be encrypted.
+
+Never display secrets after storage.
+
+
+Normalize Greenbone findings into ShieldFinding.
+
+
+======================================================================
+20. WEB APPLICATION SECURITY / ZAP
+======================================================================
+
+Integrate OWASP ZAP.
+
+Support:
+
+PASSIVE SCAN
+
+BASELINE SCAN
+
+API SCAN
+
+AUTHORIZED ACTIVE DAST
+
+
+Supported API definitions:
+
+OpenAPI JSON/YAML
+
+GraphQL endpoint/schema where supported
+
+SOAP where scanner supports it
+
+
+The user must choose a VERIFIED web/API asset.
+
+Never permit ZAP to follow links outside the authorized scope.
+
+Create allowed-domain/context restrictions.
+
+Set:
+
+maximum depth
+
+maximum requests
+
+maximum duration
+
+request rate
+
+scan policy
+
+
+Active DAST against PRODUCTION should be disabled by default.
+
+Require security admin override plus explicit confirmation if the
+organization chooses to enable an approved safe production profile.
+
+
+======================================================================
+21. WAZUH ENDPOINT SECURITY MODULE
+======================================================================
+
+Create Shield UI around Wazuh data.
+
+Pages:
+
+Endpoint Overview
+
+Agents
+
+Agent Health
+
+File Integrity Monitoring
+
+Vulnerability Events
+
+Security Configuration
+
+System Inventory
+
+Alerts
+
+MITRE ATT&CK
+
+Authentication Events
+
+
+Agent states:
+
+ONLINE
+
+OFFLINE
+
+NEVER_CONNECTED
+
+OUTDATED
+
+
+Display:
+
+OS
+
+IP
+
+Last heartbeat
+
+Agent version
+
+Security alerts
+
+Vulnerabilities
+
+Inventory
+
+
+Do not make users use native Wazuh UI for normal Shield operations.
+
+
+======================================================================
+22. SECURITY EVENT NORMALIZATION
+======================================================================
+
+Normalize events into a Shield event model / search abstraction.
+
+Fields:
+
+timestamp
+
+organization
+
+asset
+
+source
+
+source_event_id
+
+category
+
+severity
+
+rule
+
+title
+
+description
+
+user
+
+process
+
+source_ip
+
+destination_ip
+
+MITRE technique
+
+raw_reference
+
+
+Avoid copying gigantic raw logs into MySQL.
+
+Keep searchable raw telemetry in Wazuh Indexer/OpenSearch.
+
+Store only useful references/normalized metadata in MySQL.
+
+
+======================================================================
+23. VULNERABILITY INTELLIGENCE
+======================================================================
+
+Integrate:
+
+NIST NVD vulnerability data
+
+CISA Known Exploited Vulnerabilities catalog
+
+FIRST EPSS
+
+
+For every CVE where available store:
+
+CVE ID
+
+CVSS score
+
+CVSS vector
+
+CWE
+
+description
+
+published date
+
+modified date
+
+CISA KEV status
+
+EPSS probability
+
+EPSS percentile
+
+vendor/product information
+
+references
+
+
+Implement scheduled synchronization.
+
+Use incremental updates.
+
+Respect source API rate limits.
+
+
+======================================================================
+24. RISK PRIORITIZATION ENGINE
+======================================================================
+
+DO NOT let the LLM invent vulnerability priority.
+
+Build deterministic risk scoring.
+
+Consider:
+
+CVSS
+
+EPSS
+
+CISA KEV
+
+Internet exposure
+
+Asset criticality
+
+Production status
+
+Exploit evidence from trusted sources
+
+Age of finding
+
+Compensating controls
+
+Authentication requirement
+
+Repeated detection
+
+
+Example conceptual model:
+
+Base technical risk
+
++
+
+Known exploited multiplier
+
++
+
+EPSS probability
+
++
+
+Asset criticality
+
++
+
+Exposure
+
+-
+
+Verified compensating controls
+
+
+Generate:
+
+CRITICAL
+
+HIGH
+
+MEDIUM
+
+LOW
+
+INFORMATIONAL
+
+
+Document scoring formula.
+
+Allow future tuning.
+
+Every score change should be explainable.
+
+
+======================================================================
+25. FINDING NORMALIZATION AND DEDUPLICATION
+======================================================================
+
+All scanners should map into ONE unified Finding model.
+
+Sources may include:
+
+Wazuh
+
+Greenbone
+
+ZAP
+
+Nessus
+
+Burp
+
+Manual Finding
+
+Threat Intelligence
+
+
+Fields:
+
+Finding UUID
+
+Organization
+
+Asset
+
+Source Scanner
+
+Source Finding ID
+
+Title
+
+Description
+
+CVE
+
+CWE
+
+CVSS
+
+EPSS
+
+KEV status
+
+Severity
+
+Risk Score
+
+First Seen
+
+Last Seen
+
+Status
+
+Evidence
+
+Recommendation
+
+References
+
+Assigned To
+
+SLA Deadline
+
+Verification Status
+
+
+Deduplicate using stable fingerprint.
+
+Example inputs:
+
+organization
+asset
+CVE/CWE/plugin
+affected component
+port/path
+
+
+Do not show the customer the same vulnerability five times just because
+five scanners detected it.
+
+
+======================================================================
+26. FINDING LIFECYCLE
+======================================================================
+
+Statuses:
+
+NEW
+
+TRIAGED
+
+CONFIRMED
+
+IN_PROGRESS
+
+RISK_ACCEPTED
+
+FALSE_POSITIVE
+
+REMEDIATED
+
+VERIFICATION_PENDING
+
+VERIFIED_FIXED
+
+REOPENED
+
+
+Track full status history.
+
+
+======================================================================
+27. REMEDIATION MANAGEMENT
+======================================================================
+
+Each finding supports:
+
+recommended fix
+
+owner
+
+department
+
+due date
+
+ticket
+
+comments
+
+evidence
+
+remediation plan
+
+verification scan
+
+
+Workflow:
+
+Finding
+   |
+Triage
+   |
+Assign
+   |
+Remediate
+   |
+Rescan
+   |
+Verify Fixed
+
+
+======================================================================
+28. NO ARBITRARY AUTO-REMEDIATION
+======================================================================
+
+AI must NEVER get arbitrary shell access.
+
+If automation is later used:
+
+only predefined reviewed remediation playbooks
+
+explicitly approved by authorized administrator
+
+fully audit logged
+
+strictly scoped to authorized assets
+
+
+Example:
+
+Restart approved service
+
+Rotate approved integration token
+
+Apply predefined configuration fix
+
+
+NO generic:
+
+"run whatever command the AI creates"
+
+
+======================================================================
+29. INCIDENT MANAGEMENT
+======================================================================
+
+Create incident system.
+
+Incident fields:
+
+ID
+
+Organization
+
+Title
+
+Severity
+
+Status
+
+Affected Assets
+
+Linked Findings
+
+Linked Events
+
+Owner
+
+Detected At
+
+Acknowledged At
+
+Resolved At
+
+Timeline
+
+Evidence
+
+Containment Notes
+
+Root Cause
+
+Remediation
+
+Lessons Learned
+
+
+Statuses:
+
+NEW
+
+INVESTIGATING
+
+CONTAINMENT
+
+REMEDIATION
+
+MONITORING
+
+RESOLVED
+
+CLOSED
+
+
+======================================================================
+30. SECURITY SCORE
+======================================================================
+
+Every organization gets:
+
+0–100 SECURITY SCORE
+
+
+Build a deterministic algorithm.
+
+Do not allow AI to choose the number.
+
+
+Breakdown examples:
+
+Vulnerability Management
+
+Endpoint Security
+
+Web Security
+
+Identity Security
+
+Email/Phishing Security
+
+Patch Posture
+
+TLS/DNS Posture
+
+Backup/Resilience
+
+Compliance
+
+Security Awareness
+
+
+Show:
+
+Current Score
+
+Previous Score
+
+30-day trend
+
+Reason for changes
+
+Top score improvements
+
+
+======================================================================
+31. PHISHING SECURITY CENTER
+======================================================================
+
+THIS IS A MAJOR MODULE.
+
+Create:
+
+PHISHING SECURITY CENTER
+
+
+It must contain TWO SEPARATE capabilities:
+
+
+A. REAL PHISHING MONITORING / ANALYSIS
+
+B. SAFE EMPLOYEE AWARENESS SIMULATION
+
+
+======================================================================
+32. PHISHING EMAIL ANALYSIS
+======================================================================
+
+Support:
+
+Upload .eml
+
+Forward suspicious email to organization-specific reporting mailbox
+
+Future connectors:
+
+Microsoft 365 / Microsoft Graph
+
+Google Workspace / Gmail API
+
+
+For every suspicious email analyze:
+
+From
+
+Reply-To
+
+Return-Path
+
+Received headers
+
+Subject
+
+Sender domain
+
+Display-name mismatch
+
+SPF result
+
+DKIM result
+
+DMARC alignment
+
+URLs
+
+URL domains
+
+Attachments
+
+Attachment hashes
+
+MIME types
+
+Suspicious file extensions
+
+Lookalike domains
+
+Unicode/punycode anomalies
+
+Urgency/social-engineering indicators
+
+
+Generate:
+
+LOW
+
+SUSPICIOUS
+
+HIGH RISK
+
+MALICIOUS LIKELY
+
+
+Do NOT claim certainty without evidence.
+
+
+======================================================================
+33. EMAIL AUTHENTICATION ANALYSIS
+======================================================================
+
+Use standards-aware libraries.
+
+Possible Python components:
+
+dkimpy
+
+dnspython
+
+Python email package
+
+
+Analyze:
+
+SPF
+
+DKIM
+
+DMARC
+
+MX
+
+DNS
+
+
+Include customer domain posture page:
+
+SPF configured?
+
+DKIM configured?
+
+DMARC configured?
+
+DMARC policy?
+
+Lookalike domain risk?
+
+
+======================================================================
+34. PHISHING URL ANALYSIS
+======================================================================
+
+Analyze URL:
+
+scheme
+
+domain
+
+hostname
+
+punycode
+
+redirect chain
+
+age/reputation only where trusted data source is available
+
+known malicious reputation
+
+suspicious path/query patterns
+
+
+Optional integrations:
+
+VirusTotal commercial API
+
+Google Web Risk
+
+other approved commercial threat feeds
+
+
+Do not automatically open suspicious URLs in the application server's
+normal browser context.
+
+Use safe HTTP metadata retrieval only where appropriate.
+
+
+======================================================================
+35. PHISHING ATTACHMENT ANALYSIS
+======================================================================
+
+Never execute email attachments.
+
+Perform static analysis.
+
+Use:
+
+SHA-256
+
+ClamAV
+
+YARA
+
+MIME validation
+
+extension mismatch detection
+
+
+Optional external sandbox connector may be designed but must be isolated
+and disabled unless configured.
+
+
+======================================================================
+36. USER-REPORTED PHISHING
+======================================================================
+
+Provide organization-specific:
+
+Report Phishing
+
+workflow.
+
+
+Users may:
+
+upload .eml
+
+forward suspicious mail
+
+submit sender/subject
+
+submit URL
+
+
+SOC analyst reviews the report.
+
+Track:
+
+Reported By
+
+Reported At
+
+Analysis
+
+Classification
+
+Action Taken
+
+Affected Users
+
+
+======================================================================
+37. PHISHING CAMPAIGN MONITORING
+======================================================================
+
+Correlate similar reports by:
+
+sender domain
+
+subject similarity
+
+URL domain
+
+attachment hash
+
+campaign fingerprint
+
+
+Show:
+
+Possible Campaign
+
+Affected Users
+
+First Seen
+
+Last Seen
+
+Related Emails
+
+
+======================================================================
+38. EMPLOYEE PHISHING AWARENESS SIMULATION
+======================================================================
+
+This feature is for AUTHORIZED INTERNAL TRAINING ONLY.
+
+It must NEVER capture genuine passwords.
+
+It must NEVER deliver malware.
+
+It must NEVER target unverified third-party domains.
+
+
+Required workflow:
+
+Awareness Manager creates campaign
+
+Selects employees belonging to THEIR organization
+
+Chooses safe training template
+
+Approves campaign
+
+System sends training email
+
+Employee clicks training link
+
+System records click
+
+Employee is shown education page
+
+Campaign metrics update
+
+
+Metrics:
+
+Delivered
+
+Opened where legally/organizationally appropriate
+
+Clicked
+
+Reported
+
+Training Completed
+
+
+If a simulated login page is used:
+
+NEVER accept/store a real password.
+
+The page should immediately educate the employee before credentials
+are entered OR use a clearly fake interaction.
+
+
+Require:
+
+verified organization email domain
+
+approved recipient list
+
+campaign owner
+
+campaign approval
+
+rate limits
+
+unsubscribe/suppression support where required
+
+audit log
+
+
+Use local Mailpit for development/demo.
+
+
+======================================================================
+39. DOMAIN IMPERSONATION MONITORING
+======================================================================
+
+For VERIFIED organization domains:
+
+monitor defensive indicators such as:
+
+lookalike domains from configured threat-intelligence source
+
+typosquatting alerts where legitimately available
+
+DMARC failures from supplied aggregate reports
+
+certificate transparency observations where integrated
+
+
+Do not register or interact with lookalike domains automatically.
+
+
+======================================================================
+40. LEAKED CREDENTIAL MONITORING
+======================================================================
+
+Optional connector:
+
+Have I Been Pwned or other properly licensed source.
+
+
+Only monitor verified organization domains/emails.
+
+
+Never:
+
+download
+
+display
+
+store
+
+or attempt to use leaked passwords.
+
+
+Actions:
+
+Alert affected user/admin
+
+Recommend password change
+
+Recommend MFA
+
+Recommend session revocation
+
+Track remediation status
+
+
+======================================================================
+41. MALWARE MONITORING
+======================================================================
+
+Implement safe local file analysis using:
+
+ClamAV
+
+YARA where appropriate
+
+hash intelligence
+
+
+Optional commercial reputation:
+
+VirusTotal
+
+
+Do not submit customer-sensitive files to third parties by default.
+
+Require explicit configuration/consent.
+
+Prefer hash lookup before sample upload.
+
+
+======================================================================
+42. AI SECURITY COPILOT
+======================================================================
+
+Create:
+
+SHIELD AI COPILOT
+
+
+AI PURPOSE:
+
+Explain security evidence.
+
+Help analysts understand findings.
+
+Summarize incidents.
+
+Generate remediation guidance.
+
+Generate executive reports.
+
+Assist prioritization.
+
+Answer questions about the customer's own security posture.
+
+
+AI MUST NOT be the underlying scanner.
+
+
+Architecture:
+
+Security Engine
+    |
+Evidence
+    |
+Normalization
+    |
+Risk Engine
+    |
+Shield Database
+    |
+Redaction Layer
+    |
+AI Copilot
+    |
+Human-readable explanation
+
+
+======================================================================
+43. AI PRIVACY
+======================================================================
+
+Do not automatically send all security logs or sensitive customer data
+to an external AI provider.
+
+Implement:
+
+AI_DATA_MODE
+
+
+Options:
+
+DISABLED
+
+REDACTED_EXTERNAL
+
+LOCAL_MODEL
+
+CUSTOMER_APPROVED_EXTERNAL
+
+
+Before external AI request:
+
+remove:
+
+passwords
+
+API keys
+
+session tokens
+
+private keys
+
+authentication headers
+
+unnecessary PII
+
+secret values
+
+
+Log:
+
+AI request metadata
+
+provider
+
+model
+
+user
+
+finding/incident reference
+
+timestamp
+
+
+Do NOT log secret prompt content unnecessarily.
+
+
+======================================================================
+44. AI PROVIDER ABSTRACTION
+======================================================================
+
+Create provider interface.
+
+Example:
+
+BaseAIProvider
+
+OpenAIProvider
+
+OllamaProvider
+
+FutureProvider
+
+
+Use environment variables.
+
+
+AI functionality must not prevent the base platform from running if no
+AI key is configured.
+
+
+======================================================================
+45. AI ANTI-HALLUCINATION RULES
+======================================================================
+
+AI answers about vulnerabilities must use actual Shield data.
+
+Never invent:
+
+CVE IDs
+
+CVSS scores
+
+affected versions
+
+scanner results
+
+breach records
+
+
+Where available, answers should reference:
+
+Finding ID
+
+CVE
+
+scanner source
+
+CISA KEV
+
+EPSS
+
+NVD data
+
+
+If evidence is insufficient:
+
+say evidence is insufficient.
+
+
+======================================================================
+46. AI AGENT SECURITY MONITORING
+======================================================================
+
+Prepare module for monitoring AI agents used by customers.
+
+Track customer-provided agent telemetry:
+
+Agent ID
+
+Tool Called
+
+Action Type
+
+Target Service
+
+Records Accessed
+
+Success/Failure
+
+Timestamp
+
+Risk Classification
+
+
+Detect:
+
+unusual request volume
+
+unusual sensitive-data access
+
+new tool usage
+
+failed permission checks
+
+unexpected destination
+
+mass record access
+
+
+Do NOT intercept unrelated private AI traffic without customer
+configuration and authorization.
+
+
+======================================================================
+47. COMPLIANCE MODULE
+======================================================================
+
+Support security posture mapping.
+
+Initial frameworks:
+
+CIS Controls
+
+NIST Cybersecurity Framework
+
+ISO 27001 readiness mapping
+
+
+Do NOT claim:
+
+"certified ISO 27001"
+
+unless independently certified.
+
+
+Instead show:
+
+Readiness
+
+Evidence
+
+Implemented
+
+Partially Implemented
+
+Not Implemented
+
+Not Applicable
+
+
+Map findings/evidence to controls.
+
+
+======================================================================
+48. SECURITY POLICY MODULE
+======================================================================
+
+Organizations can configure:
+
+Vulnerability SLA
+
+Critical finding SLA
+
+MFA policy
+
+Scan schedules
+
+Production scan restrictions
+
+Asset verification requirements
+
+Notification routing
+
+Risk acceptance expiry
+
+Phishing training schedule
+
+Data retention
+
+
+======================================================================
+49. NOTIFICATIONS
+======================================================================
+
+Channels:
+
+In-app
+
+Email
+
+
+Future/optional:
+
+SMS
+
+WhatsApp
+
+Slack
+
+Microsoft Teams
+
+Webhook
+
+
+Triggers:
+
+Critical vulnerability
+
+KEV vulnerability
+
+High EPSS finding
+
+Endpoint offline
+
+Malware alert
+
+Certificate expiration
+
+Uptime outage
+
+New phishing campaign
+
+Credential exposure
+
+High-risk event
+
+Scan complete
+
+Scan failed
+
+SLA breached
+
+
+======================================================================
+50. TICKETING INTEGRATIONS
+======================================================================
+
+Prepare integrations:
+
+Jira
+
+GitHub Issues
+
+ServiceNow
+
+Generic Webhook
+
+
+Create ticket from finding/incident.
+
+Store external ticket ID.
+
+Sync status where integration permits.
+
+
+======================================================================
+51. DASHBOARD
+======================================================================
+
+Create professional modern cybersecurity dashboard.
+
+
+TOP:
+
+Shield Security Score
+
+
+Cards:
+
+Critical Findings
+
+High Findings
+
+Active Incidents
+
+Protected Assets
+
+Endpoints Online
+
+Endpoints Offline
+
+Scans Running
+
+Phishing Alerts
+
+Credential Exposure
+
+Certificates Expiring
+
+
+Charts:
+
+Risk trend
+
+Vulnerability severity
+
+Findings by asset
+
+Findings by source
+
+Top vulnerable assets
+
+Incident trend
+
+Endpoint health
+
+Phishing reports trend
+
+Security score trend
+
+
+Use REAL database data.
+
+No fake graphs in completed implementation.
+
+
+======================================================================
+52. SECURITY OPERATIONS CENTER PAGE
+======================================================================
+
+SOC overview:
+
+Live alerts
+
+Critical events
+
+Open incidents
+
+Endpoints
+
+Recent malware alerts
+
+Latest authentication anomalies
+
+Recent phishing reports
+
+Investigation queue
+
+
+Filters:
+
+Organization
+
+Asset
+
+Severity
+
+Source
+
+Time
+
+MITRE technique
+
+Status
+
+
+======================================================================
+53. VULNERABILITY MANAGEMENT UI
+======================================================================
+
+Pages:
+
+Findings
+
+Finding Detail
+
+Assets
+
+Scans
+
+Schedules
+
+Remediation
+
+Exceptions
+
+Risk Acceptances
+
+
+Finding detail should show:
+
+Risk
+
+CVSS
+
+EPSS
+
+CISA KEV
+
+Affected asset
+
+Port/path
+
+Evidence
+
+Scanner
+
+First seen
+
+Last seen
+
+Recommendation
+
+References
+
+Owner
+
+SLA
+
+History
+
+Comments
+
+Verification scan
+
+
+======================================================================
+54. PHISHING DASHBOARD UI
+======================================================================
+
+Show:
+
+Emails analyzed
+
+Malicious likely
+
+Suspicious
+
+User-reported emails
+
+Active campaigns
+
+Employees targeted by simulations
+
+Simulation click rate
+
+Report rate
+
+DMARC posture
+
+SPF posture
+
+DKIM posture
+
+Top malicious sender domains
+
+Top suspicious URLs
+
+
+======================================================================
+55. ENDPOINT UI
+======================================================================
+
+Show:
+
+Endpoint Name
+
+Organization
+
+OS
+
+Agent status
+
+IP
+
+Last Seen
+
+Critical Alerts
+
+Vulnerabilities
+
+Configuration posture
+
+
+Endpoint detail:
+
+Inventory
+
+Alerts
+
+FIM events
+
+Vulnerabilities
+
+Security configuration
+
+MITRE events
+
+Timeline
+
+
+======================================================================
+56. GLOBAL SEARCH
+======================================================================
+
+Search:
+
+Asset
+
+CVE
+
+Finding
+
+Incident
+
+Endpoint
+
+Scan
+
+User
+
+Email analysis
+
+Domain
+
+IP
+
+
+Respect tenant and role permissions.
+
+
+======================================================================
+57. COMMAND PALETTE
+======================================================================
+
+Optional but preferred:
+
+Ctrl + K
+
+
+Commands:
+
+Add Asset
+
+Start Authorized Scan
+
+Open Critical Findings
+
+Create Incident
+
+Analyze Email
+
+Search CVE
+
+Open Endpoints
+
+Generate Report
+
+
+======================================================================
+58. AUDIT LOG
+======================================================================
+
+EVERY sensitive action must create audit records.
+
+Examples:
+
+Login
+
+MFA changed
+
+Role changed
+
+Integration added
+
+Asset added
+
+Asset authorized
+
+Authorization revoked
+
+Scan created
+
+Scan started
+
+Scan cancelled
+
+Finding changed
+
+Risk accepted
+
+Incident closed
+
+Credential integration changed
+
+Phishing campaign launched
+
+Report downloaded
+
+Remediation approved
+
+
+Audit fields:
+
+User
+
+Organization
+
+Action
+
+Object
+
+Timestamp
+
+IP
+
+User Agent
+
+Before state where appropriate
+
+After state where appropriate
+
+
+Audit logs must not be editable by customer users.
+
+
+======================================================================
+59. ENCRYPTION OF INTEGRATION SECRETS
+======================================================================
+
+Never store API credentials as plaintext.
+
+Examples:
+
+Wazuh credentials
+
+Greenbone credentials
+
+SMTP password
+
+Microsoft Graph secret
+
+Google OAuth secrets
+
+Tenable keys
+
+Burp API key
+
+Censys key
+
+VirusTotal key
+
+AI provider key
+
+
+Use application-level encryption with a master key supplied through
+environment/secret manager.
+
+
+Provide:
+
+INTEGRATION_ENCRYPTION_KEY
+
+
+Production documentation should recommend managed secret storage.
+
+
+======================================================================
+60. FILE UPLOAD SECURITY
+======================================================================
+
+Uploads include potentially hostile email attachments.
+
+Use:
+
+random filenames
+
+storage outside executable code directories
+
+MIME verification
+
+size limits
+
+extension validation
+
+ClamAV scanning
+
+permissions
+
+quarantine state
+
+
+Never serve uploaded suspicious files inline.
+
+Use safe download with authorization and attachment disposition when
+analyst permissions permit.
+
+
+======================================================================
+61. REST API
+======================================================================
+
+Create:
+
+/api/v1/
+
+
+Major endpoints:
+
+auth/
+
+organizations/
+
+users/
+
+assets/
+
+asset-verifications/
+
+agents/
+
+scans/
+
+scan-profiles/
+
+findings/
+
+vulnerabilities/
+
+incidents/
+
+events/
+
+phishing/
+
+email-analysis/
+
+awareness-campaigns/
+
+compliance/
+
+reports/
+
+notifications/
+
+integrations/
+
+security-score/
+
+audit/
+
+
+Use pagination.
+
+Use filtering.
+
+Use permissions.
+
+Use throttling.
+
+Generate OpenAPI schema/documentation.
+
+
+======================================================================
+62. WEBHOOK SECURITY
+======================================================================
+
+Incoming webhooks must support:
+
+secret/signature verification
+
+replay protection where applicable
+
+timestamp validation
+
+rate limiting
+
+
+Outgoing webhooks:
+
+sign payload
+
+retry safely
+
+record delivery state
+
+never leak secret data.
+
+
+======================================================================
+63. DATA MODEL
+======================================================================
+
+At minimum create appropriate models/entities for:
+
+Organization
+
+OrganizationMembership
+
+User
+
+Role
+
+Permission
+
+Asset
+
+AssetAuthorization
+
+AssetVerification
+
+Integration
+
+EncryptedCredential
+
+Endpoint
+
+ScanProfile
+
+ScanSchedule
+
+ScanJob
+
+ScannerResult
+
+Finding
+
+FindingHistory
+
+VulnerabilityIntelligence
+
+CVERecord
+
+RiskScore
+
+RiskAcceptance
+
+RemediationTask
+
+Incident
+
+IncidentTimeline
+
+SecurityEventReference
+
+CertificateMonitor
+
+UptimeMonitor
+
+UptimeCheck
+
+EmailAnalysis
+
+EmailIndicator
+
+PhishingReport
+
+PhishingCampaign
+
+PhishingCampaignRecipient
+
+AwarenessEvent
+
+ComplianceFramework
+
+ComplianceControl
+
+ComplianceAssessment
+
+SecurityScoreSnapshot
+
+Notification
+
+Webhook
+
+Report
+
+AuditLog
+
+AIInteractionMetadata
+
+
+Normalize relationships correctly.
+
+Use UUIDs for externally exposed objects.
+
+
+======================================================================
+64. DATABASE RULES
+======================================================================
+
+Use:
+
+foreign keys
+
+indexes
+
+unique constraints
+
+transactions
+
+database constraints
+
+timezone-aware datetimes
+
+
+Never use floating point for numeric risk values where deterministic
+decimal precision matters.
+
+Use JSON fields selectively, not as a substitute for database design.
+
+
+======================================================================
+65. SECURITY EVENT STORAGE
+======================================================================
+
+DO NOT put every raw Wazuh event into MySQL.
+
+Store:
+
+normalized summary + external index reference
+
+in MySQL.
+
+Store/search raw security telemetry in:
+
+Wazuh Indexer / OpenSearch.
+
+
+======================================================================
+66. BACKGROUND TASKS
+======================================================================
+
+Use Celery workers.
+
+Tasks include:
+
+verify_asset()
+
+check_uptime()
+
+check_tls()
+
+sync_nvd()
+
+sync_cisa_kev()
+
+sync_epss()
+
+sync_wazuh_agents()
+
+sync_wazuh_alerts()
+
+run_greenbone_scan()
+
+poll_greenbone_scan()
+
+run_zap_scan()
+
+poll_zap_scan()
+
+sync_tenable_if_configured()
+
+sync_burp_if_configured()
+
+analyze_email()
+
+scan_attachment()
+
+calculate_security_score()
+
+check_finding_sla()
+
+generate_report()
+
+send_notifications()
+
+expire_authorizations()
+
+expire_risk_acceptances()
+
+
+Use Celery Beat for schedules.
+
+
+======================================================================
+67. VALKEY / REDIS
+======================================================================
+
+Use Valkey as default queue/cache.
+
+Configure Celery using Redis-compatible URI.
+
+Example environment variable:
+
+CELERY_BROKER_URL=redis://valkey:6379/0
+
+CACHE_URL=redis://valkey:6379/1
+
+
+Do not make application code depend on vendor-specific Redis features.
+
+
+======================================================================
+68. LOCAL DEVELOPMENT WITH DOCKER COMPOSE
+======================================================================
+
+Create Docker Compose architecture.
+
+
+CORE PROFILE:
+
+shield-web
+
+mysql
+
+valkey
+
+celery-worker
+
+celery-beat
+
+mailpit
+
+
+SECURITY PROFILE:
+
+wazuh-manager
+
+wazuh-indexer
+
+Wazuh required supporting services according to current official
+container architecture
+
+greenbone components using supported official/community container
+architecture
+
+zaproxy
+
+clamav
+
+
+LAB PROFILE:
+
+owasp-juice-shop or another recognized intentionally vulnerable training
+application
+
+OPTIONALLY a second deliberately vulnerable local application if useful.
+
+
+IMPORTANT:
+
+LAB CONTAINERS MUST ONLY BIND TO LOCALHOST BY DEFAULT.
+
+Example concept:
+
+127.0.0.1:<port>
+
+
+Never expose deliberately vulnerable lab apps to public interfaces by
+default.
+
+
+======================================================================
+69. DO NOT COPY THIRD-PARTY BINARIES INTO THE REPOSITORY
+======================================================================
+
+For Wazuh, Greenbone, ZAP, ClamAV etc.:
+
+reference official Docker images or official package installation methods.
+
+Do not redistribute binaries improperly.
+
+Pin image versions after checking current official documentation.
+
+
+======================================================================
+70. VERSION VERIFICATION
+======================================================================
+
+Before generating final Docker configuration:
+
+check official documentation for current stable compatible versions of:
+
+Python
+
+Django
+
+MySQL
+
+Wazuh
+
+Greenbone/OpenVAS
+
+OWASP ZAP
+
+Valkey
+
+Celery
+
+Nginx
+
+
+Pin tested versions.
+
+Document them in:
+
+docs/VERSIONS.md
+
+
+======================================================================
+71. LOCAL WINDOWS SUPPORT
+======================================================================
+
+Primary Windows development method:
+
+Windows 11
+
+Docker Desktop
+
+WSL2
+
+
+Provide:
+
+setup_windows.ps1
+
+
+It should check:
+
+Docker
+
+Docker Compose
+
+WSL where needed
+
+ports
+
+.env
+
+
+Then guide startup.
+
+
+Also provide manual setup instructions.
+
+
+======================================================================
+72. LINUX SUPPORT
+======================================================================
+
+Provide:
+
+setup_linux.sh
+
+
+Target:
+
+Ubuntu Server/Desktop LTS
+
+
+Check dependencies safely.
+
+Do not automatically weaken firewall/security controls.
+
+
+======================================================================
+73. DEVELOPMENT ENVIRONMENT FILE
+======================================================================
+
+Create:
+
+.env.example
+
+
+Include:
+
+DEBUG=
+
+SECRET_KEY=
+
+ALLOWED_HOSTS=
+
+CSRF_TRUSTED_ORIGINS=
+
+APP_BASE_URL=
+
+
+DB_NAME=shield
+DB_USER=
+DB_PASSWORD=
+DB_HOST=mysql
+DB_PORT=3306
+
+
+VALKEY_URL=redis://valkey:6379/0
+
+
+TIME_ZONE=Asia/Karachi
+
+
+INTEGRATION_ENCRYPTION_KEY=
+
+
+WAZUH_API_URL=
+WAZUH_API_USERNAME=
+WAZUH_API_PASSWORD=
+WAZUH_VERIFY_TLS=True
+
+
+GREENBONE_HOST=
+GREENBONE_PORT=
+GREENBONE_USERNAME=
+GREENBONE_PASSWORD=
+
+
+ZAP_API_URL=
+ZAP_API_KEY=
+
+
+TENABLE_ENABLED=False
+TENABLE_API_URL=
+TENABLE_ACCESS_KEY=
+TENABLE_SECRET_KEY=
+
+
+BURP_DAST_ENABLED=False
+BURP_DAST_URL=
+BURP_DAST_API_KEY=
+
+
+NVD_API_KEY=
+
+CISA_KEV_ENABLED=True
+
+EPSS_ENABLED=True
+
+
+HIBP_ENABLED=False
+HIBP_API_KEY=
+
+
+VIRUSTOTAL_ENABLED=False
+VIRUSTOTAL_API_KEY=
+
+
+CENSYS_ENABLED=False
+CENSYS_API_ID=
+CENSYS_API_SECRET=
+
+
+SHODAN_ENABLED=False
+SHODAN_API_KEY=
+
+
+AI_ENABLED=False
+AI_PROVIDER=
+OPENAI_API_KEY=
+OLLAMA_BASE_URL=
+
+
+EMAIL_HOST=
+EMAIL_PORT=
+EMAIL_HOST_USER=
+EMAIL_HOST_PASSWORD=
+EMAIL_USE_TLS=
+
+
+CLAMAV_HOST=
+
+Do not include real secrets.
+
+
+======================================================================
+74. HEALTH CHECKS
+======================================================================
+
+Create:
+
+/healthz
+
+/readyz
+
+
+Integration health page:
+
+MySQL
+
+Valkey
+
+Celery
+
+Wazuh
+
+Greenbone
+
+ZAP
+
+ClamAV
+
+AI
+
+Optional commercial connectors
+
+
+Show:
+
+Connected
+
+Degraded
+
+Disabled
+
+Failed
+
+
+Do not expose credentials/errors containing secrets.
+
+
+======================================================================
+75. OBSERVABILITY
+======================================================================
+
+Implement:
+
+structured logs
+
+request IDs
+
+background task IDs
+
+scan job correlation IDs
+
+error tracking abstraction
+
+Prometheus-compatible metrics where practical
+
+
+Metrics:
+
+HTTP latency
+
+Celery queue size
+
+scan jobs
+
+failed jobs
+
+integration health
+
+security event import counts
+
+
+======================================================================
+76. REPORTING
+======================================================================
+
+Create professional reports:
+
+Executive Security Report
+
+Technical Vulnerability Report
+
+Asset Risk Report
+
+Endpoint Security Report
+
+Web Application Security Report
+
+Phishing Risk Report
+
+Security Awareness Report
+
+SSL/TLS Report
+
+Compliance Readiness Report
+
+Monthly Security Summary
+
+
+Export:
+
+PDF
+
+CSV where suitable
+
+Excel where suitable
+
+
+Reports should include:
+
+customer branding
+
+generation timestamp
+
+scope
+
+findings summary
+
+risk score
+
+limitations
+
+
+Never claim an asset is perfectly secure.
+
+
+======================================================================
+77. FALSE POSITIVES
+======================================================================
+
+Provide workflow:
+
+Analyst marks possible false positive
+
+Adds evidence
+
+Optional approval required
+
+Status:
+
+FALSE_POSITIVE
+
+
+Expiration date optional.
+
+Re-open automatically if a later scanner provides materially new
+evidence.
+
+
+======================================================================
+78. RISK ACCEPTANCE
+======================================================================
+
+Authorized roles can accept risk.
+
+Require:
+
+Reason
+
+Owner
+
+Expiration Date
+
+Compensating Controls
+
+Approver
+
+
+Expired risk acceptance returns to review queue.
+
+
+======================================================================
+79. BACKUPS
+======================================================================
+
+Create documented backup strategy:
+
+MySQL
+
+application configuration
+
+integration configuration metadata
+
+
+Secrets should remain encrypted.
+
+
+Provide example backup scripts.
+
+Do NOT include backups of gigantic Wazuh indices in simple MySQL scripts.
+
+Document separate index snapshot strategy.
+
+
+======================================================================
+80. DATA RETENTION
+======================================================================
+
+Organization configurable within platform policy.
+
+Examples:
+
+Security event references
+
+90 days
+
+180 days
+
+365 days
+
+
+Audit records should have longer retention.
+
+Never allow customer role to silently delete security history without
+policy.
+
+
+======================================================================
+81. ADMIN CENTER
+======================================================================
+
+DPO PLATFORM ADMIN CENTER:
+
+Organizations
+
+Subscriptions
+
+Platform Users
+
+System Integrations
+
+Scanner Infrastructure
+
+Worker Health
+
+System Health
+
+Audit
+
+Security Policies
+
+Threat Intelligence Status
+
+Global Scan Kill Switch
+
+
+CUSTOMER ADMIN CENTER:
+
+Users
+
+Roles
+
+Assets
+
+Asset Authorization
+
+Integrations
+
+Scan Policy
+
+Notifications
+
+Data Retention
+
+AI Privacy
+
+Phishing Settings
+
+Compliance Settings
+
+
+======================================================================
+82. SUBSCRIPTION / SAAS ARCHITECTURE
+======================================================================
+
+Prepare plans:
+
+STARTER
+
+PROFESSIONAL
+
+ENTERPRISE
+
+
+Potential limits:
+
+Assets
+
+Endpoints
+
+Users
+
+Scans/month
+
+Event retention
+
+Web scans
+
+Reports
+
+AI usage
+
+Phishing simulations
+
+Commercial connectors
+
+
+Do not make the MVP depend on a payment gateway.
+
+
+======================================================================
+83. UI/UX DESIGN
+======================================================================
+
+Build a polished commercial cybersecurity interface.
+
+Visual direction:
+
+dark navy / near-black security shell
+
+professional blue/teal accents
+
+clear severity colors
+
+large readable typography
+
+accessible contrast
+
+clean cards
+
+dense but understandable tables
+
+
+Avoid:
+
+hacker movie aesthetics
+
+Matrix animation
+
+excess neon
+
+cartoon skull icons
+
+fake terminal screens
+
+generic Django Admin appearance
+
+
+Use one consistent icon library.
+
+
+======================================================================
+84. MAIN NAVIGATION
+======================================================================
+
+Desktop may use:
+
+compact collapsible navigation
+
+OR
+
+modern command/taskbar style
+
+but prioritize usability for a complex security platform.
+
+
+Primary navigation:
+
+Overview
+
+Assets
+
+Vulnerabilities
+
+SOC
+
+Endpoints
+
+Web Security
+
+Phishing
+
+Scans
+
+Incidents
+
+Compliance
+
+Reports
+
+AI Copilot
+
+
+Secondary:
+
+Integrations
+
+Team
+
+Settings
+
+Audit
+
+
+Mobile navigation must remain usable.
+
+
+======================================================================
+85. RESPONSIVE DESIGN
+======================================================================
+
+Must work on:
+
+Desktop
+
+Laptop
+
+Tablet
+
+Mobile
+
+
+Do not simply squeeze giant tables.
+
+Mobile views should use:
+
+responsive cards
+
+filters
+
+horizontal table scrolling where appropriate
+
+priority summaries.
+
+
+======================================================================
+86. ACCESSIBILITY
+======================================================================
+
+Use:
+
+semantic HTML
+
+labels
+
+keyboard navigation
+
+focus indicators
+
+ARIA where appropriate
+
+good contrast
+
+
+======================================================================
+87. CI/CD
+======================================================================
+
+Create GitHub Actions or similar CI configuration.
+
+Run:
+
+ruff
+
+pytest
+
+coverage
+
+bandit
+
+pip-audit
+
+secret scanning where practical
+
+Docker build
+
+dependency vulnerability scan
+
+
+Use Trivy for container/image scanning if appropriate.
+
+
+The product must scan ITSELF during CI.
+
+
+======================================================================
+88. SOFTWARE SUPPLY CHAIN
+======================================================================
+
+Create SBOM generation where practical.
+
+Document:
+
+Python dependencies
+
+container images
+
+third-party services
+
+licenses
+
+
+Create:
+
+THIRD_PARTY_NOTICES.md
+
+docs/LICENSING.md
+
+
+Never falsely label Nessus or Burp as open source.
+
+
+======================================================================
+89. SECURITY HEADERS FOR SHIELD ITSELF
+======================================================================
+
+Configure production:
+
+HTTPS redirect
+
+HSTS
+
+secure cookies
+
+HttpOnly
+
+SameSite
+
+CSRF
+
+Content Security Policy
+
+X-Content-Type-Options
+
+Referrer Policy
+
+appropriate frame protection
+
+
+Use CSP without breaking application functionality.
+
+
+======================================================================
+90. SECURE API DESIGN
+======================================================================
+
+Use:
+
+object-level authorization
+
+tenant checks
+
+rate limiting
+
+schema validation
+
+pagination
+
+secure error handling
+
+
+Never trust client-provided:
+
+organization_id
+
+user role
+
+asset authorization status
+
+
+Derive them server-side.
+
+
+======================================================================
+91. SSRF PROTECTION
+======================================================================
+
+THIS IS VERY IMPORTANT.
+
+Since Shield fetches customer URLs:
+
+prevent Server Side Request Forgery.
+
+Block unauthorized access to:
+
+localhost
+
+loopback
+
+cloud metadata endpoints
+
+private network ranges
+
+link-local addresses
+
+internal Shield services
+
+
+UNLESS the asset is explicitly authorized as an internal asset and the
+scan is executed by a properly isolated scanner worker designed for that
+network.
+
+
+Perform DNS resolution validation.
+
+Handle DNS rebinding concerns.
+
+
+======================================================================
+92. NETWORK ISOLATION
+======================================================================
+
+Security scanner containers must not have unrestricted access to the
+Shield management network.
+
+Use Docker networks / production network segmentation.
+
+Separate:
+
+management plane
+
+scanner plane
+
+database plane
+
+security telemetry plane
+
+
+The ZAP/OpenVAS workers should not directly access MySQL.
+
+
+======================================================================
+93. SCANNER CREDENTIAL SECURITY
+======================================================================
+
+Authenticated scanning credentials:
+
+encrypt at rest
+
+never log
+
+never display
+
+restrict to scanner worker
+
+audit use
+
+allow rotation
+
+allow revocation
+
+
+Prefer short-lived credentials where supported.
+
+
+======================================================================
+94. FILE SECURITY
+======================================================================
+
+The application itself must never execute a suspicious uploaded file.
+
+ClamAV/YARA processing should occur in isolated worker context.
+
+
+======================================================================
+95. LOCAL PERMISSIONED SECURITY LAB
+======================================================================
+
+Create optional:
+
+docker compose --profile lab up
+
+
+Lab contains recognized deliberately vulnerable software.
+
+The lab is ONLY for local testing.
+
+
+Bind vulnerable applications to:
+
+127.0.0.1
+
+
+Automatically add them as LAB assets to demo organization where
+appropriate.
+
+
+Demo scans may use more complete testing profile because these are
+purpose-built vulnerable local applications.
+
+
+======================================================================
+96. DEMO ORGANIZATION
+======================================================================
+
+Create seed command:
+
+python manage.py seed_demo
+
+
+Demo organization:
+
+DPO Shield Security Lab
+
+
+Create fictional:
+
+Admin
+
+SOC Analyst
+
+IT Admin
+
+Auditor
+
+
+Create:
+
+verified local lab assets
+
+sample finding history
+
+sample notifications
+
+
+For scanner findings:
+
+when scanner integrations are running, prefer REAL findings from local
+lab.
+
+Do not fabricate scanner output and label it as real.
+
+
+======================================================================
+97. DEMO CREDENTIALS
+======================================================================
+
+Development only.
+
+Clearly label:
+
+DEMO ONLY — CHANGE BEFORE PRODUCTION.
+
+
+Never create known default production credentials.
+
+
+======================================================================
+98. TESTING
+======================================================================
+
+Write meaningful automated tests.
+
+
+AUTHENTICATION TESTS:
+
+login
+
+MFA
+
+password reset
+
+sessions
+
+
+TENANT TESTS:
+
+Organization A cannot access B assets
+
+Organization A cannot access B findings
+
+Organization A cannot access B reports
+
+API object access isolation
+
+
+AUTHORIZATION TESTS:
+
+ordinary user cannot authorize asset
+
+ordinary user cannot start prohibited scan
+
+SOC analyst permissions
+
+admin permissions
+
+
+ASSET TESTS:
+
+verification workflow
+
+authorization expiry
+
+revocation
+
+
+SCAN TESTS:
+
+unverified target rejected
+
+unauthorized target rejected
+
+verified target accepted
+
+cancel scan
+
+scanner unavailable
+
+scanner timeout
+
+rate limit
+
+
+FINDING TESTS:
+
+deduplication
+
+risk scoring
+
+KEV weighting
+
+EPSS weighting
+
+status workflow
+
+risk acceptance expiration
+
+
+PHISHING TESTS:
+
+.eml parsing
+
+SPF/DKIM/DMARC result parsing
+
+malicious attachment quarantine
+
+unsafe extension handling
+
+cross-tenant email access prevention
+
+simulation cannot capture password
+
+simulation restricted to authorized recipients
+
+
+SECURITY TESTS:
+
+CSRF
+
+tenant ID manipulation
+
+IDOR/object authorization
+
+SSRF controls
+
+unsafe file upload
+
+secret leakage in logs
+
+API throttling
+
+
+INTEGRATION TESTS:
+
+mock external services where keys are unavailable
+
+real health checks for local open-source containers where possible.
+
+
+======================================================================
+99. END-TO-END TESTS
+======================================================================
+
+Test workflow:
+
+Create organization
+
+Create admin
+
+Enable MFA
+
+Add local lab asset
+
+Verify asset
+
+Authorize asset
+
+Launch safe scan
+
+Import findings
+
+View finding
+
+Assign remediation
+
+Run verification scan
+
+Close finding
+
+
+Phishing workflow:
+
+Upload sample safe .eml fixture
+
+Analyze headers
+
+Analyze links
+
+Scan safe test attachment
+
+Create analyst verdict
+
+Generate phishing report
+
+
+======================================================================
+100. SECURITY TEST SHIELD ITSELF
+======================================================================
+
+Run defensive checks against the product before delivery.
+
+Examples:
+
+Django manage.py check --deploy
+
+dependency audit
+
+Bandit
+
+static code quality
+
+ZAP baseline scan against LOCAL Shield development instance
+
+container vulnerability scan where available
+
+
+Never perform destructive testing.
+
+
+======================================================================
+101. LOCAL STARTUP EXPERIENCE
+======================================================================
+
+Goal:
+
+A developer should be able to:
+
+1. Extract ZIP
+
+2. Copy:
+
+.env.example → .env
+
+3. Configure safe development values
+
+4. Run:
+
+docker compose up -d
+
+5. Run migrations
+
+6. Seed demo
+
+7. Open Shield dashboard
+
+
+Create helper scripts:
+
+start_local.ps1
+
+start_local.sh
+
+stop_local.ps1
+
+stop_local.sh
+
+healthcheck.ps1
+
+healthcheck.sh
+
+
+======================================================================
+102. DOCKER COMPOSE PROFILES
+======================================================================
+
+Provide:
+
+default core profile
+
+security profile
+
+lab profile
+
+
+Allow lightweight development:
+
+docker compose up
+
+
+Full security stack:
+
+docker compose --profile security up
+
+
+Permissioned local security lab:
+
+docker compose --profile security --profile lab up
+
+
+Document memory/resource requirements based on actual pinned versions.
+
+
+======================================================================
+103. PRODUCTION DEPLOYMENT
+======================================================================
+
+DO NOT recommend normal shared hosting.
+
+Shield AI requires:
+
+Linux VPS
+
+dedicated servers
+
+or cloud infrastructure.
+
+
+Production architecture should separate where scale requires:
+
+Web/API server
+
+MySQL
+
+Valkey
+
+Celery workers
+
+Wazuh server/indexer
+
+Greenbone scanner
+
+ZAP scanner workers
+
+
+Use HTTPS everywhere.
+
+
+======================================================================
+104. NGINX
+======================================================================
+
+Provide production configuration.
+
+Handle:
+
+TLS termination
+
+static files
+
+proxying Django
+
+upload size limits
+
+security headers
+
+timeouts
+
+
+Do not expose:
+
+MySQL
+
+Valkey
+
+Wazuh management API
+
+ZAP API
+
+Greenbone management ports
+
+directly to the internet.
+
+
+======================================================================
+105. PRODUCTION SECRET MANAGEMENT
+======================================================================
+
+Development:
+
+.env
+
+
+Production recommend:
+
+systemd environment / Docker secrets
+
+or:
+
+HashiCorp Vault
+
+AWS Secrets Manager
+
+Azure Key Vault
+
+Google Secret Manager
+
+
+depending deployment.
+
+
+======================================================================
+106. DOCUMENTATION
+======================================================================
+
+Create:
+
+README.md
+
+docs/
+    ARCHITECTURE.md
+    SECURITY_MODEL.md
+    THREAT_MODEL.md
+    DATABASE.md
+    API.md
+    AUTHORIZATION_MODEL.md
+    ASSET_VERIFICATION.md
+    SCAN_SAFETY.md
+    WAZUH_INTEGRATION.md
+    GREENBONE_INTEGRATION.md
+    ZAP_INTEGRATION.md
+    TENABLE_INTEGRATION.md
+    BURP_DAST_INTEGRATION.md
+    PHISHING_SECURITY.md
+    THREAT_INTELLIGENCE.md
+    AI_COPILOT.md
+    AI_PRIVACY.md
+    COMPLIANCE.md
+    LOCAL_SETUP_WINDOWS.md
+    LOCAL_SETUP_LINUX.md
+    DOCKER.md
+    LAB_TESTING.md
+    PRODUCTION_DEPLOYMENT.md
+    BACKUPS.md
+    INCIDENT_RESPONSE.md
+    VERSIONS.md
+    LICENSING.md
+    TROUBLESHOOTING.md
+
+
+======================================================================
+107. README
+======================================================================
+
+README must include:
+
+What Shield AI is
+
+Defensive/authorization policy
+
+Features
+
+Architecture
+
+Technology versions
+
+Requirements
+
+Docker setup
+
+Local setup
+
+Demo accounts
+
+Scanner integration setup
+
+Testing
+
+API
+
+Production deployment
+
+Security model
+
+Known limitations
+
+Licensing considerations
+
+
+======================================================================
+108. REPOSITORY STRUCTURE
+======================================================================
+
+Suggested:
+
+ShieldAI/
+│
+├── manage.py
+├── requirements.txt
+├── pyproject.toml
+├── .env.example
+├── .gitignore
+├── README.md
+├── THIRD_PARTY_NOTICES.md
+├── docker-compose.yml
+├── docker-compose.security.yml
+├── Dockerfile
+│
+├── config/
+│   ├── settings/
+│   │   ├── base.py
+│   │   ├── development.py
+│   │   ├── testing.py
+│   │   └── production.py
+│   ├── urls.py
+│   ├── celery.py
+│   ├── wsgi.py
+│   └── asgi.py
+│
+├── apps/
+│   ├── accounts/
+│   ├── organizations/
+│   ├── assets/
+│   ├── authorization/
+│   ├── integrations/
+│   ├── scans/
+│   ├── findings/
+│   ├── vulnerabilities/
+│   ├── threat_intel/
+│   ├── events/
+│   ├── endpoints/
+│   ├── incidents/
+│   ├── phishing/
+│   ├── compliance/
+│   ├── reports/
+│   ├── notifications/
+│   ├── ai/
+│   ├── dashboard/
+│   ├── audit/
+│   └── api/
+│
+├── integrations/
+│   ├── wazuh/
+│   ├── greenbone/
+│   ├── zap/
+│   ├── tenable/
+│   ├── burp/
+│   ├── nvd/
+│   ├── cisa/
+│   ├── epss/
+│   ├── hibp/
+│   ├── virustotal/
+│   └── ai/
+│
+├── templates/
+├── static/
+├── tests/
+├── fixtures/
+├── scripts/
+├── nginx/
+├── docker/
+└── docs/
+
+
+Improve structure when technically justified.
+
+
+======================================================================
+109. THIRD-PARTY API RULES
+======================================================================
+
+For APIs requiring credentials:
+
+DO NOT invent API keys.
+
+Build the connector completely.
+
+Read credentials from environment/encrypted integration configuration.
+
+Provide:
+
+connection test
+
+health state
+
+configuration UI
+
+error handling
+
+rate-limit handling
+
+
+For services with free public feeds:
+
+connect directly where allowed.
+
+
+======================================================================
+110. THREAT INTELLIGENCE PRIORITY
+======================================================================
+
+V1 required:
+
+NVD
+
+CISA KEV
+
+FIRST EPSS
+
+
+Optional:
+
+HIBP
+
+VirusTotal
+
+Censys
+
+Shodan
+
+
+The app must remain useful even if optional paid providers are disabled.
+
+
+======================================================================
+111. COMMERCIAL LICENSING AWARENESS
+======================================================================
+
+The product will eventually be sold commercially.
+
+Therefore:
+
+Check licenses of every dependency.
+
+Document them.
+
+Do not copy commercial code.
+
+Do not imply commercial tools are open source.
+
+Do not bypass restrictions.
+
+Use optional connector model for licensed systems.
+
+
+======================================================================
+112. ERROR HANDLING
+======================================================================
+
+Create branded:
+
+400
+
+401
+
+403
+
+404
+
+429
+
+500
+
+503
+
+
+Never show Python tracebacks in production.
+
+External scanner failures should create useful errors:
+
+Scanner unavailable
+
+Authentication failed
+
+License limitation
+
+Scan cancelled
+
+Target authorization expired
+
+Rate limited
+
+
+======================================================================
+113. DISASTER SAFETY
+======================================================================
+
+A scanner failure must NOT take down Shield.
+
+Use:
+
+timeouts
+
+retries with backoff
+
+circuit breaker behavior where appropriate
+
+Celery task error handling
+
+integration health monitoring
+
+
+======================================================================
+114. AUTONOMY
+======================================================================
+
+Do not repeatedly ask me trivial programming questions.
+
+Make professional decisions.
+
+However:
+
+DO NOT silently weaken a security requirement simply to make development
+easier.
+
+When something cannot safely be automated:
+
+implement a secure manual approval workflow.
+
+
+======================================================================
+115. NO PLACEHOLDER POLICY
+======================================================================
+
+Do not display buttons for completed features that do nothing.
+
+No:
+
+fake scan
+
+fake AI
+
+fake integrations
+
+fake reports
+
+fake graphs
+
+fake API responses
+
+
+Optional external integrations may show:
+
+NOT CONFIGURED
+
+
+That is acceptable.
+
+But do not pretend they work.
+
+
+======================================================================
+116. IMPLEMENTATION PHASES
+======================================================================
+
+PHASE 1
+
+Inspect development environment.
+
+Check:
+
+Python
+
+Docker
+
+Docker Compose
+
+MySQL compatibility
+
+available resources
+
+
+PHASE 2
+
+Create repository.
+
+Create secure Django settings.
+
+
+PHASE 3
+
+Authentication
+
+MFA
+
+organizations
+
+RBAC
+
+tenant isolation
+
+
+PHASE 4
+
+Asset inventory
+
+verification
+
+authorization
+
+
+PHASE 5
+
+Integration framework
+
+
+PHASE 6
+
+Threat intelligence:
+
+NVD
+
+CISA KEV
+
+EPSS
+
+
+PHASE 7
+
+Wazuh integration
+
+
+PHASE 8
+
+Greenbone integration
+
+
+PHASE 9
+
+ZAP integration
+
+
+PHASE 10
+
+Findings normalization
+
+risk engine
+
+deduplication
+
+
+PHASE 11
+
+Incidents
+
+remediation
+
+
+PHASE 12
+
+Uptime
+
+TLS
+
+web posture
+
+
+PHASE 13
+
+Phishing Security Center
+
+
+PHASE 14
+
+AI Security Copilot
+
+
+PHASE 15
+
+Compliance
+
+
+PHASE 16
+
+Reports
+
+
+PHASE 17
+
+Full UI/UX
+
+
+PHASE 18
+
+REST API
+
+
+PHASE 19
+
+Docker integration
+
+
+PHASE 20
+
+Permissioned lab
+
+
+PHASE 21
+
+Tests
+
+
+PHASE 22
+
+Security testing
+
+
+PHASE 23
+
+Documentation
+
+
+PHASE 24
+
+Run complete application
+
+
+PHASE 25
+
+Fix failures
+
+
+PHASE 26
+
+Package final ZIP
+
+
+======================================================================
+117. REQUIRED FINAL VALIDATION
+======================================================================
+
+Before delivery VERIFY:
+
+
+CORE
+
+[ ] requirements install
+
+[ ] Django check passes
+
+[ ] MySQL connects
+
+[ ] migrations run
+
+[ ] application starts
+
+[ ] static files load
+
+[ ] login works
+
+[ ] MFA works
+
+
+TENANCY
+
+[ ] organization isolation tests pass
+
+[ ] RBAC tests pass
+
+
+ASSETS
+
+[ ] asset creation works
+
+[ ] verification works
+
+[ ] unverified scan is rejected
+
+[ ] verified asset can be authorized
+
+[ ] authorization can be revoked
+
+
+SECURITY ENGINES
+
+[ ] Wazuh connector health check works where container is running
+
+[ ] Greenbone connector health check works where available
+
+[ ] ZAP connector health check works
+
+[ ] ZAP management API is not public
+
+[ ] optional commercial connectors fail gracefully when disabled
+
+
+VULNERABILITIES
+
+[ ] findings import
+
+[ ] deduplication
+
+[ ] risk calculation
+
+[ ] CVE enrichment
+
+[ ] KEV enrichment
+
+[ ] EPSS enrichment
+
+
+PHISHING
+
+[ ] .eml upload works
+
+[ ] safe parsing works
+
+[ ] attachments quarantined
+
+[ ] ClamAV integration works where running
+
+[ ] phishing reports work
+
+[ ] awareness campaign cannot capture passwords
+
+[ ] recipient tenant isolation works
+
+
+INCIDENTS
+
+[ ] incident workflow works
+
+[ ] audit timeline works
+
+
+AI
+
+[ ] no AI key does not break application
+
+[ ] AI privacy mode works
+
+[ ] redaction works
+
+[ ] AI never directly invokes arbitrary OS commands
+
+
+LAB
+
+[ ] intentionally vulnerable app only binds localhost
+
+[ ] lab asset can be verified/authorized
+
+[ ] safe test scan can run
+
+
+API
+
+[ ] authenticated API
+
+[ ] unauthorized object access rejected
+
+[ ] cross-tenant access rejected
+
+[ ] throttling works
+
+
+SECURITY
+
+[ ] CSRF enabled
+
+[ ] secure production settings
+
+[ ] secrets absent from repository
+
+[ ] SSRF tests pass
+
+[ ] file upload tests pass
+
+[ ] audit logs work
+
+
+QUALITY
+
+[ ] pytest passes
+
+[ ] Bandit run
+
+[ ] pip-audit run
+
+[ ] Ruff passes
+
+[ ] Docker build passes
+
+
+DOCUMENTATION
+
+[ ] setup docs accurate
+
+[ ] scanner setup documented
+
+[ ] production deployment documented
+
+[ ] licensing documented
+
+
+PACKAGE
+
+[ ] final ZIP generated
+
+
+======================================================================
+118. FINAL DELIVERABLE
+======================================================================
+
+The final primary artifact must be:
+
+DPO_Shield_AI_Security_Center_COMPLETE.zip
+
+
+ZIP must contain ALL project source code.
+
+
+Do not include:
+
+API secrets
+
+private credentials
+
+commercial software binaries
+
+Docker image layers
+
+real customer data
+
+
+======================================================================
+119. FINAL RESPONSE FORMAT
+======================================================================
+
+When finished respond with:
+
+
+BUILD STATUS
+
+Complete / Partially Complete
+
+
+TECHNOLOGY VERSIONS
+
+Python:
+Django:
+MySQL:
+Valkey:
+Celery:
+Wazuh:
+Greenbone:
+ZAP:
+
+
+IMPLEMENTED MODULES
+
+
+WORKING INTEGRATIONS
+
+
+OPTIONAL INTEGRATIONS REQUIRING CREDENTIALS/LICENSE
+
+
+LOCAL START COMMAND
+
+
+LOCAL URL
+
+
+DEMO ACCOUNTS
+
+
+TEST RESULTS
+
+Total:
+Passed:
+Failed:
+
+Never fabricate these values.
+
+
+SECURITY CHECK RESULTS
+
+
+KNOWN LIMITATIONS
+
+
+PRODUCTION DEPLOYMENT SUMMARY
+
+
+FINAL ZIP:
+
+DPO_Shield_AI_Security_Center_COMPLETE.zip
+
+
+======================================================================
+120. FINAL QUALITY STANDARD
+======================================================================
+
+Build this as a cybersecurity product that Digital Portal Official can
+eventually present to:
+
+Software companies
+
+E-commerce companies
+
+Clinics
+
+Hospitals
+
+Real-estate companies
+
+Financial businesses
+
+Corporate offices
+
+Schools
+
+Hosting companies
+
+SMEs
+
+Mid-size enterprises
+
+
+The product should look and behave like a REAL commercial cybersecurity
+platform.
+
+
+It must NOT look like:
+
+a university assignment
+
+a scanner wrapper
+
+a collection of unrelated scripts
+
+a generic Django admin portal
+
+
+The central product experience must be:
+
+ASSET
+   ↓
+MONITOR
+   ↓
+DETECT
+   ↓
+ANALYZE
+   ↓
+PRIORITIZE
+   ↓
+REMEDIATE
+   ↓
+VERIFY
+   ↓
+REPORT
+
+
+And for phishing:
+
+EMAIL
+   ↓
+ANALYZE
+   ↓
+CORRELATE
+   ↓
+ALERT
+   ↓
+RESPOND
+   ↓
+TRAIN
+   ↓
+MEASURE
+
+
+Shield AI must make cybersecurity understandable to BOTH:
+
+technical security teams
+
+and
+
+business leadership.
+
+
+======================================================================
+121. MOST IMPORTANT SECURITY PRINCIPLE
+======================================================================
+
+The application exists to PROTECT systems.
+
+Therefore:
+
+authorization before scanning
+
+least privilege
+
+tenant isolation
+
+safe defaults
+
+human approval for sensitive actions
+
+auditable actions
+
+no arbitrary AI command execution
+
+no credential theft
+
+no unrestricted active scanning
+
+no false security claims
+
+
+are fundamental product requirements.
+
+
+======================================================================
+122. BEGIN
+======================================================================
+
+Read this specification fully.
+
+Check current official compatibility documentation for all dependencies.
+
+Create an implementation checklist.
+
+Then immediately begin creating the repository and actual source files.
+
+DO NOT stop after the checklist.
+
+Build the complete platform.
+
+Run it.
+
+Test it.
+
+Fix it.
+
+Package it.
+
+Deliver:
+
+DPO_Shield_AI_Security_Center_COMPLETE.zip
