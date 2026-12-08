@@ -21,9 +21,14 @@ async function proxy(
         (prefix === "v1" ? "api/v1/" : "hooks/") +
         suffix +
         (suffix ? "/" : "");
+  const backendUrl =
+    process.env.BACKEND_URL ||
+    (process.env.NODE_ENV === "production"
+      ? "https://shield-ai-nextjs-2s.onrender.com"
+      : "http://127.0.0.1:8000");
   const target = new URL(
     targetPath,
-    process.env.BACKEND_URL || "http://127.0.0.1:8000",
+    backendUrl,
   );
   target.search = request.nextUrl.search;
   const headers = new Headers();
